@@ -1,0 +1,3857 @@
+<!doctype html>
+<html
+  lang="ru"
+  class="dark"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>100 — ЕГЭ Информатика 2027</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23000000' stroke='%2327272a' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='ui-sans-serif,system-ui,sans-serif' font-weight='800' font-size='25' letter-spacing='-1.5' fill='%23fafafa'%3E100%3C/text%3E%3Crect x='16' y='47' width='32' height='3.5' rx='1.75' fill='%2334d399'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #09090b;
+        --surface-hover: #18181b;
+        --border: #27272a;
+        --border-strong: #3f3f46;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --primary: #fafafa;
+        --primary-fg: #09090b;
+        --py: #38bdf8;
+        --xl: #34d399;
+        --hand: #fbbf24;
+        --warn: #fb7185;
+        --radius: 10px;
+        --font-sans:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', Roboto, sans-serif;
+        --font-mono:
+          ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, Consolas,
+          monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      html,
+      body {
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f3f46;
+      }
+
+      /* Header — minimal, Vercel/Shadcn style */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-left,
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: #000;
+        border: 1px solid var(--border-strong);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 10px;
+        letter-spacing: -0.05em;
+        position: relative;
+        overflow: hidden;
+      }
+      .brand-icon::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 5px;
+        right: 5px;
+        height: 2px;
+        border-radius: 99px;
+        background: var(--xl);
+      }
+
+      .search-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        height: 32px;
+        padding: 0 10px 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12.5px;
+        cursor: pointer;
+        transition: all 0.14s;
+      }
+      .search-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.14s;
+      }
+      .icon-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .kbd {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: #18181b;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      .progress-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .progress-track {
+        width: 44px;
+        height: 4px;
+        border-radius: 99px;
+        background: #18181b;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--xl);
+        transition: width 0.25s ease;
+      }
+
+      .menu-btn {
+        display: none;
+      }
+
+      /* 3-Column Docs Shell */
+      .shell {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr) 220px;
+        align-items: start;
+      }
+
+      /* Left Sidebar */
+      .sidebar {
+        position: sticky;
+        top: 54px;
+        height: calc(100vh - 54px);
+        overflow-y: auto;
+        padding: 18px 14px 32px;
+        border-right: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .nav-group {
+        margin-bottom: 18px;
+      }
+      .nav-group-label {
+        padding: 0 8px 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--subtle);
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 6px 8px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          color 0.12s,
+          background 0.12s;
+      }
+      .nav-item:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: var(--surface-hover);
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .nav-num {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        min-width: 40px;
+        color: var(--subtle);
+      }
+      .nav-item.active .nav-num {
+        color: var(--text);
+      }
+
+      .nav-title {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: transparent;
+      }
+      .nav-item.done .nav-dot {
+        background: var(--xl);
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+      }
+
+      /* Main Column */
+      .main {
+        padding: 28px 40px 96px;
+        max-width: 840px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .crumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--subtle);
+        margin-bottom: 10px;
+      }
+      .crumb strong {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .task-head {
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 22px;
+      }
+      .task-head-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .task-h1 {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+      .task-desc {
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 620px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 31px;
+        padding: 0 11px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.14s;
+      }
+      .btn:hover {
+        background: var(--surface-hover);
+        border-color: var(--border-strong);
+      }
+      .btn.primary {
+        background: var(--primary);
+        color: var(--primary-fg);
+        border-color: var(--primary);
+      }
+      .btn.primary:hover {
+        opacity: 0.9;
+      }
+      .btn.done-active {
+        border-color: rgba(52, 211, 153, 0.35);
+        background: rgba(52, 211, 153, 0.08);
+        color: var(--xl);
+      }
+
+      /* Method Tabs (only when >1 approach) */
+      .tabs {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        margin-bottom: 24px;
+      }
+      .tab-btn {
+        height: 28px;
+        padding: 0 13px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.12s;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+      }
+      .tab-btn.active {
+        background: var(--surface-hover);
+        color: var(--text);
+        box-shadow: inset 0 0 0 1px var(--border);
+      }
+
+      /* Section blocks */
+      .pattern-section {
+        scroll-margin-top: 72px;
+        margin-bottom: 34px;
+      }
+
+      .section-h2 {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+
+      .problem-box {
+        padding: 13px 15px;
+        margin-bottom: 12px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: #060608;
+        color: #d4d4d8;
+        font-size: 13.5px;
+      }
+      body.hide-problems .problem-box {
+        display: none;
+      }
+
+      /* Code Card */
+      .code-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 12px 8px 14px;
+        border-bottom: 1px solid var(--border);
+        background: #050507;
+      }
+      .code-lang {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .code-lang::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--py);
+      }
+
+      .copy-btn {
+        height: 26px;
+        padding: 0 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.12s;
+      }
+      .copy-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+      }
+      .copy-btn.copied {
+        color: var(--xl);
+        border-color: rgba(52, 211, 153, 0.35);
+      }
+
+      .code-body {
+        padding: 10px 0;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.62;
+        background: #020203;
+      }
+
+      .code-line {
+        display: flex;
+        align-items: baseline;
+        padding: 1px 14px;
+        min-width: max-content;
+        border-left: 2px solid transparent;
+        transition:
+          background 0.08s,
+          border-color 0.08s;
+        outline: none;
+      }
+      .code-line.has-tip {
+        cursor: default;
+      }
+      .code-line:hover,
+      .code-line:focus,
+      .code-line.selected {
+        background: rgba(255, 255, 255, 0.055);
+        border-left-color: var(--py);
+      }
+      .ln {
+        user-select: none;
+        width: 28px;
+        flex-shrink: 0;
+        text-align: right;
+        padding-right: 14px;
+        color: #3f3f46;
+        font-size: 11.5px;
+      }
+      .code-line:hover .ln,
+      .code-line.selected .ln {
+        color: var(--muted);
+      }
+      .lc {
+        white-space: pre;
+        color: #e4e4e7;
+      }
+
+      .tok-kw {
+        color: #c084fc;
+      }
+      .tok-bi {
+        color: #38bdf8;
+      }
+      .tok-str {
+        color: #34d399;
+      }
+      .tok-num {
+        color: #fbbf24;
+      }
+
+      .code-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 36px;
+        padding: 7px 14px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 12.5px;
+      }
+      .foot-ln {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .foot-text {
+        color: #d4d4d8;
+      }
+      .foot-placeholder {
+        color: var(--subtle);
+      }
+
+      /* Explanation */
+      .explain-box {
+        padding: 12px 15px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .explain-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .explain-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--subtle);
+      }
+
+      .spoiler {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: #121216;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        cursor: pointer;
+      }
+      .spoiler:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+      .spoiler.open {
+        border-color: rgba(52, 211, 153, 0.35);
+        background: rgba(52, 211, 153, 0.08);
+        color: var(--xl);
+      }
+
+      .steps {
+        list-style: none;
+        counter-reset: s;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .steps li {
+        counter-increment: s;
+        display: flex;
+        gap: 9px;
+        font-size: 13px;
+        color: #d4d4d8;
+      }
+      .steps li::before {
+        content: counter(s);
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: var(--surface-hover);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* Callouts, Tables, Formulas */
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 15px 17px;
+        margin-bottom: 14px;
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .callout {
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 11px 14px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #d4d4d8;
+      }
+      .callout.warn {
+        border-left-color: var(--warn);
+        background: rgba(251, 113, 133, 0.04);
+      }
+      .callout.xl {
+        border-left-color: var(--xl);
+        background: rgba(52, 211, 153, 0.04);
+      }
+      .callout.info {
+        border-left-color: var(--py);
+        background: rgba(56, 189, 248, 0.04);
+      }
+      .callout strong {
+        color: var(--text);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      th,
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      th {
+        background: #050507;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .formula-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #020203;
+        margin-bottom: 8px;
+      }
+      .formula-meta {
+        min-width: 0;
+        flex: 1;
+      }
+      .formula-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .formula-code {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--xl);
+        word-break: break-all;
+      }
+
+      .theory-block {
+        margin-top: 32px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 72px;
+      }
+
+      code.inline {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: #18181b;
+        border: 1px solid var(--border);
+        color: #e4e4e7;
+      }
+
+      /* Prev / Next Docs Footer */
+      .pager {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 40px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+      }
+      .pager-card {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 12px 14px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.14s;
+      }
+      .pager-card.next {
+        text-align: right;
+      }
+      .pager-card:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+      }
+      .pager-dir {
+        font-size: 11px;
+        color: var(--subtle);
+      }
+      .pager-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      /* Right TOC ("На странице") */
+      .toc {
+        position: sticky;
+        top: 54px;
+        height: calc(100vh - 54px);
+        overflow-y: auto;
+        padding: 24px 16px 32px 12px;
+      }
+      .toc-title {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .toc-list {
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border);
+      }
+      .toc-link {
+        padding: 5px 0 5px 12px;
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+        color: var(--subtle);
+        font-size: 12px;
+        text-decoration: none;
+        line-height: 1.35;
+        transition: all 0.12s;
+      }
+      .toc-link:hover {
+        color: var(--text);
+      }
+      .toc-link.active {
+        color: var(--text);
+        border-left-color: var(--text);
+        font-weight: 500;
+      }
+
+      .toc-actions {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .switch {
+        width: 32px;
+        height: 18px;
+        border-radius: 99px;
+        background: #27272a;
+        position: relative;
+        transition: background 0.15s;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--text);
+        transition: transform 0.15s;
+      }
+      .switch.on {
+        background: var(--xl);
+      }
+      .switch.on::after {
+        transform: translateX(14px);
+        background: #000;
+      }
+
+      /* Floating Hover Tooltip */
+      .hover-tooltip {
+        position: fixed;
+        z-index: 90;
+        max-width: 380px;
+        padding: 7px 11px;
+        border-radius: 8px;
+        background: rgba(9, 9, 11, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.45;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(3px);
+        transition:
+          opacity 0.08s ease,
+          transform 0.08s ease;
+      }
+      .hover-tooltip.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hover-tooltip .tt-ln {
+        font-family: var(--font-mono);
+        color: var(--py);
+        margin-right: 6px;
+        font-size: 11px;
+      }
+
+      /* Command Palette */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 13vh;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .cmd-box {
+        width: 100%;
+        max-width: 540px;
+        margin: 0 16px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
+      }
+      .cmd-input {
+        width: 100%;
+        padding: 13px 16px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+      .cmd-results {
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 6px;
+      }
+      .cmd-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 11px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--text);
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .cmd-item:hover,
+      .cmd-item.selected {
+        background: var(--surface-hover);
+      }
+      .cmd-sub {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .cmd-tag {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        padding: 2px 6px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      /* Cheat Sheet Drawer */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(3px);
+        display: none;
+        justify-content: flex-end;
+      }
+      .drawer-backdrop.open {
+        display: flex;
+      }
+      .drawer {
+        width: 100%;
+        max-width: 400px;
+        height: 100%;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        overflow-y: auto;
+        padding: 18px 20px 32px;
+      }
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .conv-grid {
+        display: grid;
+        grid-template-columns: 1fr 74px 74px;
+        gap: 7px;
+        margin-bottom: 9px;
+      }
+      .input {
+        height: 33px;
+        padding: 0 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: #020203;
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        outline: none;
+        width: 100%;
+      }
+      .input:focus {
+        border-color: var(--border-strong);
+      }
+      .conv-out {
+        padding: 9px 11px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: #020203;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--xl);
+        word-break: break-all;
+      }
+      .pow-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+      }
+      .pow-cell {
+        padding: 5px 7px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: #020203;
+        display: flex;
+        justify-content: space-between;
+      }
+      .pow-cell span:first-child {
+        color: var(--subtle);
+      }
+
+      /* Toast */
+      .toast-stack {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .toast {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border-radius: 9px;
+        background: #09090b;
+        border: 1px solid var(--border-strong);
+        color: var(--text);
+        font-size: 12.5px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+        animation: toastIn 0.14s ease;
+      }
+      .toast-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--xl);
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1140px) {
+        .shell {
+          grid-template-columns: 240px minmax(0, 1fr);
+        }
+        .toc {
+          display: none;
+        }
+        .main {
+          padding: 24px 28px 80px;
+        }
+      }
+      @media (max-width: 820px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .sidebar {
+          position: fixed;
+          top: 54px;
+          left: 0;
+          width: 272px;
+          z-index: 50;
+          transform: translateX(-100%);
+          transition: transform 0.2s ease;
+          box-shadow: 16px 0 40px rgba(0, 0, 0, 0.9);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          padding: 20px 16px 72px;
+        }
+        .search-btn span.s-label,
+        .progress-track {
+          display: none;
+        }
+        .search-btn {
+          gap: 0;
+          padding: 0 9px;
+        }
+        .hover-tooltip {
+          display: none !important;
+        }
+        .pager {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-left">
+        <button
+          class="icon-btn menu-btn"
+          id="menuBtn"
+          aria-label="Меню"
+        >
+          ☰
+        </button>
+        <a
+          class="brand"
+          href="#1"
+        >
+          <span class="brand-icon">100</span>
+          <span>ЕГЭ Информатика 2027</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <button
+          class="search-btn"
+          id="searchBtn"
+        >
+          <span class="s-label">Поиск задания или шаблона...</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button
+          class="icon-btn"
+          id="cheatBtn"
+          title="Шпаргалка (?)"
+        >
+          <span>Шпора</span>
+          <span class="kbd">?</span>
+        </button>
+        <div
+          class="progress-pill"
+          title="Изучено заданий"
+        >
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              id="progressFill"
+            ></div>
+          </div>
+          <span id="progressText">0/25</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside
+        class="sidebar"
+        id="sidebar"
+      ></aside>
+      <main
+        class="main"
+        id="main"
+      ></main>
+      <aside
+        class="toc"
+        id="toc"
+      ></aside>
+    </div>
+
+    <div
+      class="hover-tooltip"
+      id="hoverTooltip"
+    ></div>
+    <div
+      class="toast-stack"
+      id="toastStack"
+    ></div>
+
+    <!-- Command Palette -->
+    <div
+      class="modal-backdrop"
+      id="cmdModal"
+    >
+      <div class="cmd-box">
+        <input
+          class="cmd-input"
+          id="cmdInput"
+          type="text"
+          placeholder="Номер, тема или подтип (например: 12, тьюринг, 13, ip, 26, банкомат, впр)..."
+        />
+        <div
+          class="cmd-results"
+          id="cmdResults"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Cheat Sheet Drawer -->
+    <div
+      class="drawer-backdrop"
+      id="cheatDrawer"
+    >
+      <div class="drawer">
+        <div class="drawer-head">
+          <strong>Шпаргалка ЕГЭ-2027</strong>
+          <button
+            class="icon-btn"
+            id="closeCheat"
+          >
+            Esc
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Конвертер СС (2–36)</div>
+          <div class="conv-grid">
+            <input
+              class="input"
+              id="convVal"
+              value="255"
+              placeholder="Число"
+            />
+            <input
+              class="input"
+              id="convFrom"
+              type="number"
+              min="2"
+              max="36"
+              value="10"
+              title="Из СС"
+            />
+            <input
+              class="input"
+              id="convTo"
+              type="number"
+              min="2"
+              max="36"
+              value="2"
+              title="В СС"
+            />
+          </div>
+          <div
+            class="conv-out"
+            id="convOut"
+          >
+            11111111
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Логика в Python</div>
+          <div
+            class="table-wrap"
+            style="margin-bottom: 0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Знак</th>
+                  <th>Python</th>
+                  <th>Важно</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>¬A</td>
+                  <td><code class="inline">not A</code></td>
+                  <td>
+                    В скобки перед
+                    <code class="inline">&lt;=</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>A → B</td>
+                  <td><code class="inline">A &lt;= B</code></td>
+                  <td><code class="inline">(A &lt;= B) &lt;= C</code></td>
+                </tr>
+                <tr>
+                  <td>A ≡ B</td>
+                  <td><code class="inline">A == B</code></td>
+                  <td>
+                    Один приоритет с
+                    <code class="inline">&lt;=</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>A ∧ B</td>
+                  <td><code class="inline">A and B</code></td>
+                  <td>
+                    Выше
+                    <code class="inline">or</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>A ∨ B</td>
+                  <td><code class="inline">A or B</code></td>
+                  <td>Низший приоритет</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Степени двойки (2⁰ – 2²⁰)</div>
+          <div
+            class="pow-grid"
+            id="powGrid"
+          ></div>
+        </div>
+
+        <div class="callout info">
+          <strong>Навигация:</strong>
+          <code class="inline">Ctrl K</code>
+          /
+          <code class="inline">/</code>
+          поиск ·
+          <code class="inline">?</code>
+          шпора · клик по строке +
+          <code class="inline">↑ ↓</code>
+          разбор по шагам.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Строка Python может оканчиваться " /// Пояснение" — в код и буфер обмена оно не попадает.
+      const TASKS = [
+        {
+          id: '1',
+          num: '№1',
+          group: 'База и модели (1–13)',
+          title: 'Графы',
+          desc: 'Сопоставление весовой матрицы дорог и буквенной схемы графа.',
+          python: [
+            {
+              title: 'Перебор вершин графа',
+              problem:
+                'На схеме дорог граф с вершинами A–H и таблица протяжённостей пунктов 1–8 нарисованы независимо. Определите сумму протяжённостей дорог G–C и B–D.',
+              code: `
+from itertools import permutations /// Импортируем перестановки букв вершин
+
+tab = '57 457 46 236 12 348 128 67'.split() /// Соседи каждого пункта таблицы (индекс 0 = пункт 1)
+gr = 'cg cf gh gd hd db eb ae af fb'.split() /// Все рёбра графа парами букв
+al = 'abcdefgh' /// Все вершины графа
+n = len(al) + 1 /// Верхняя граница для печати номеров 1..N
+
+for var in permutations(al): /// Перебираем все соответствия букв номерам 1..N
+    if all(str(var.index(x) + 1) in tab[var.index(y)] for x, y in gr): /// Каждое ребро графа должно быть в таблице
+        print(*range(1, n)) /// Номера пунктов таблицы 1..N
+        print(*var) /// Подходящая расстановка букв под номерами
+`,
+              how: [
+                'В <code>tab</code> записываем соседей каждой строки таблицы, в <code>gr</code> — все рёбра графа.',
+                '<code>all(...)</code> оставляет расстановки, в которых совпадают все рёбра.',
+                'Читаем длины нужных дорог в таблице по найденному соответствию.'
+              ],
+              answer: '16'
+            }
+          ],
+          hand: {
+            steps: [
+              'Подпиши степень (число дорог) у каждой вершины графа и каждой строки таблицы.',
+              'Закрепи уникальные по степени вершины, а симметричные различай по степеням их соседей.'
+            ]
+          },
+          theory: [
+            '<strong>Самопроверка ввода:</strong> сумма длин всех строк в <code>tab</code> обязана равняться <code>2 × len(gr)</code>.',
+            '<strong>Симметрия:</strong> если скрипт вывел 2 зеркальных варианта, итоговая сумма или длина симметричной дороги совпадёт в обоих.'
+          ]
+        },
+        {
+          id: '2',
+          num: '№2',
+          group: 'База и модели (1–13)',
+          title: 'Таблицы истинности',
+          desc: 'Восстановление порядка столбцов переменных по фрагменту таблицы функции F.',
+          python: [
+            {
+              title: 'Автоперебор пропусков и столбцов',
+              problem:
+                'Дан фрагмент из трёх различных строк таблицы истинности F(x, y, z, w) с пустыми ячейками и F = 0. Определите порядок столбцов.',
+              code: `
+from itertools import permutations, product /// product — для пустых клеток, permutations — для столбцов
+
+def F(x, y, z, w): return ... /// Логическое выражение из условия (→ это <=, ≡ это ==, ¬ это not)
+
+ans = set() /// Уникальные подходящие порядки столбцов
+for a1, a2, a3, a4, a5 in product([0, 1], repeat=5): /// Перебираем заполнения всех пустых клеток
+    table = [ /// Строки таблицы из условия
+        (0, a1, 1, a2), /// 1-я строка
+        (a3, 0, a4, 1), /// 2-я строка
+        (1, a5, 0, 0), /// 3-я строка
+    ]
+    if len(set(table)) != len(table): continue /// Строки обязаны быть различными
+    for p in permutations('xyzw'): /// Все 24 порядка столбцов
+        if [F(**dict(zip(p, row))) for row in table] == [0, 0, 0]: /// Сверяем значения F со столбцом результатов
+            ans.add(''.join(p)) /// Сохраняем подходящий порядок
+print(*sorted(ans), sep='\\n') /// Выводим ответы
+`,
+              how: [
+                'Подставь формулу в <code>F</code>, оборачивая <code>not</code> и <code>&lt;=</code> в скобки.',
+                '<code>len(set(table)) != len(table)</code> отсеивает совпавшие строки.',
+                '<code>dict(zip(p, row))</code> сопоставляет столбцы аргументам функции.'
+              ]
+            }
+          ],
+          hand: {
+            steps: [
+              'Для <code>A ∨ B = 0</code> обе части 0; для <code>A ∧ B = 1</code> обе части 1; для <code>A → B = 0</code> строго <code>A=1, B=0</code>.',
+              'Сначала найди столбец с фиксированным значением (везде 0 или везде 1).'
+            ]
+          },
+          theory: [
+            '<strong>Приоритет Python:</strong> <code>not x <= y</code> читается как <code>not (x <= y)</code>, а <code>x == y <= z</code> как <code>(x == y) and (y <= z)</code>. Всегда ставь скобки!'
+          ]
+        },
+        {
+          id: '3',
+          num: '№3',
+          group: 'База и модели (1–13)',
+          title: 'Базы данных',
+          desc: 'Связывание листов «Движение товаров», «Магазин» и «Товар» через ВПР и фильтры.',
+          excel: {
+            intro:
+              'Решается в Excel / LibreOffice Calc: подтягиваем нужные поля на лист <strong>Движение товаров</strong> функцией <code class="inline">ВПР</code>.',
+            steps: [
+              'Добавь справа на «Движении товаров» столбцы: Район, Товар, Сумма/Вес.',
+              'Подтяни поля через <code>ВПР(...; 0)</code> (четвёртый аргумент строго <code>0</code> — точное совпадение).',
+              'Включи автофильтр (<code>Ctrl+Shift+L</code>) и отбери район, товар, даты и тип операции.',
+              'Итог бери через <code>ПРОМЕЖУТОЧНЫЕ.ИТОГИ(9; ...)</code> или смотри «Сумма» в строке состояния.'
+            ],
+            formulas: [
+              {
+                label: 'Подтянуть Район по ID магазина',
+                code: '=ВПР(C2;Магазин!$A:$C;2;0)'
+              },
+              {
+                label: 'Подтянуть Название товара по артикулу',
+                code: '=ВПР(D2;Товар!$A:$F;3;0)'
+              },
+              {
+                label: 'Сумма только видимых после фильтра строк',
+                code: '=ПРОМЕЖУТОЧНЫЕ.ИТОГИ(9;J2:J3000)'
+              }
+            ],
+            warn: 'Обычная <code>СУММ()</code> суммирует скрытые строки! Проверяй «Поступление − Продажа» и перевод граммов в кг.'
+          },
+          theory: [
+            '<strong>Правило ВПР:</strong> столбец с ID/артикулом обязан быть самым левым в таблице поиска. Закрепляй диапазон через <code>$</code>.'
+          ]
+        },
+        {
+          id: '4',
+          num: '№4',
+          group: 'База и модели (1–13)',
+          title: 'Условие Фано',
+          desc: 'Построение минимального префиксного двоичного дерева.',
+          hand: {
+            steps: [
+              'Нарисуй двоичное дерево (<code>0</code> влево, <code>1</code> вправо) и закрой выданные в условии коды — ниже них ветвиться нельзя.',
+              'Посчитай, сколько <strong>оставшихся букв алфавита</strong> нужно закодировать (даже тех, которых нет в самом слове).',
+              'Частым буквам отдавай самые короткие свободные ветки.',
+              'При равной длине код с наименьшим числовым значением — самая левая ветка (больше нулей).'
+            ],
+            note: 'Обратное условие Фано решается тем же деревом — просто читай коды справа налево.'
+          },
+          theory: [
+            '<strong>Главная ловушка:</strong> если алфавит из 6 букв, а в слове 4, нельзя занимать все листья под 4 буквы — оставь хотя бы один свободный лист под остальные!',
+            '<strong>Неравенство Крафта:</strong> сумма <code>2^(−Lᵢ) ≤ 1</code>.'
+          ]
+        },
+        {
+          id: '5',
+          num: '№5',
+          group: 'База и модели (1–13)',
+          title: 'Алгоритмы',
+          desc: 'Преобразование числа N в R в двоичной, троичной и др. системах счисления.',
+          python: [
+            {
+              title: 'Перебор N с переводом в любую СС',
+              problem:
+                'На вход подаётся натуральное N. Строится запись в системе с основанием b, дописывается контрольный разряд по чётности суммы цифр, результат переводится в десятичную R. Найти минимальное N при R > 100.',
+              code: `
+from string import printable /// Алфавит цифр 0-9a-z для оснований 2..36
+
+def base(n, b): /// Перевод n в систему с основанием b
+    al = printable[:b] /// Первые b символов алфавита
+    return al[n] if n < b else base(n // b, b) + al[n % b] /// Рекурсивная сборка строки
+
+ans = [] /// Подходящие пары (N, R)
+for N in range(1, 10000): /// Перебираем натуральные N
+    R = base(N, 2) /// Перевод в нужную СС (2, 3, 4...)
+    if sum(map(int, R)) % 2 == 0: R += '0' /// Чётная сумма цифр -> дописываем 0
+    else: R += '1' /// Нечётная -> дописываем 1
+    R = int(R, 2) /// Обратно в десятичную систему
+    if R > 100: ans.append((N, R)) /// Фильтруем по порогу из условия
+
+print(min(x[0] for x in ans)) /// Минимальное N (или min(x[1]...) если нужно R)
+`,
+              how: [
+                '<code>base(n, b)</code> переводит в любую СС от 2 до 36.',
+                'В <code>ans</code> храним пары <code>(N, R)</code>, чтобы легко искать минимум/максимум по любому из двух чисел.'
+              ],
+              answer: '51'
+            }
+          ],
+          theory: [
+            '<strong>Макс. N при мин. R:</strong> используй <code>min(ans, key=lambda x: (x[1], -x[0]))</code>.',
+            '<strong>Если b > 10:</strong> сумму цифр считай через <code>sum(int(c, b) for c in R)</code>.'
+          ]
+        },
+        {
+          id: '6',
+          num: '№6',
+          group: 'База и модели (1–13)',
+          title: 'Черепаха',
+          desc: 'Подсчёт целочисленных точек внутри фигуры или объединения фигур.',
+          python: [
+            {
+              title: 'Отрисовка фигуры и сетки (turtle)',
+              problem:
+                'Черепаха выполняет два цикла команд. Определите количество целочисленных точек внутри объединения фигур.',
+              code: `
+from turtle import * /// Графика Черепахи
+
+tracer(0) /// Мгновенная отрисовка без анимации
+k = 10 /// Масштаб (20-30 для мелких фигур)
+left(90) /// Разворот вверх по оси Y
+
+def f(n): forward(n * k) /// Вперёд на n
+def b(n): backward(n * k) /// Назад на n
+def r(n): right(n) /// Поворот направо
+def l(n): left(n) /// Поворот налево
+
+for _ in range(4): f(30), r(90), f(48), r(90) /// Первый цикл из условия
+up(), f(27), r(90), f(24), l(90), down() /// Переход без следа
+for _ in range(4): f(29), r(90), b(18), r(90) /// Второй цикл из условия
+
+up() /// Поднимаем перо перед сеткой
+for x in range(-100, 101): /// Сетка по X
+    for y in range(-100, 101): /// Сетка по Y
+        goto(x * k, y * k) /// Переход в узел (x, y)
+        dot(2, 'black') /// Точка узла
+
+update() /// Показываем готовый кадр
+done() /// Удерживаем окно
+`,
+              how: [
+                'Короткие функции <code>f/b/r/l</code> позволяют переписать команды задачи в 2–3 строки.',
+                'Для больших прямоугольников проще снять координаты углов и посчитать точки формулой.'
+              ]
+            }
+          ],
+          hand: {
+            steps: [
+              'Прямоугольник со сторонами W и H: <strong>строго внутри</strong> <code>(W − 1)(H − 1)</code>, <strong>с границей</strong> <code>(W + 1)(H + 1)</code>.',
+              'Объединение двух фигур: <code>|A ∪ B| = |A| + |B| − |A ∩ B|</code>.'
+            ]
+          },
+          theory: [
+            '<strong>Главная ловушка:</strong> «точки на линии учитывать / не учитывать» — всегда перепроверяй формулировку.'
+          ]
+        },
+        {
+          id: '7',
+          num: '№7',
+          group: 'База и модели (1–13)',
+          title: 'Изображения и звук',
+          desc: 'Объём растровых изображений, аудиофайлов и скорость передачи.',
+          python: [
+            {
+              title: 'Калькулятор графики',
+              problem:
+                'Для хранения изображения 1280×1024 выделено 160 Кбайт. Какое максимальное число цветов возможно в палитре?',
+              code: `
+from math import floor /// Округление вниз при ограничении памяти
+
+w, h, max_kb = 1280, 1024, 160 /// Разрешение и лимит в Кбайтах
+i = floor(max_kb * 1024 * 8 / (w * h)) /// Максимальная глубина цвета в битах (строго вниз!)
+print('Глубина:', i, 'Цветов:', 2 ** i) /// Итог
+`,
+              how: [
+                'Переводим лимит в биты (<code>× 1024 × 8</code>), делим на число пикселей и округляем <code>i</code> вниз.',
+                'Число цветов = <code>2 ** i</code>.'
+              ],
+              answer: '2 (i = 1 бит)'
+            }
+          ],
+          hand: {
+            steps: [
+              '<strong>Графика:</strong> <code>I = W × H × i</code>, палитра <code>N ≤ 2^i</code>.',
+              '<strong>Звук:</strong> <code>I = k × f × i × t</code> (моно=1, стерео=2, квадро=4; <code>f</code> в Гц, <code>t</code> в сек).',
+              '<strong>Сжатие:</strong> минус 30% объёма = умножение на <code>0.7</code>.'
+            ]
+          },
+          theory: [
+            '<strong>Приставки:</strong> 1 Кбайт = <code>1024</code> байт, но 1 кГц = <code>1000</code> Гц!'
+          ]
+        },
+        {
+          id: '8',
+          num: '№8',
+          group: 'База и модели (1–13)',
+          title: 'Комбинаторика',
+          desc: 'Слова в алфавитных списках и подсчёт чисел с ограничениями.',
+          python: [
+            {
+              title: 'Поиск номера слова в списке',
+              problem:
+                'Все 5-буквенные слова из букв А, К, Ц, Е, Н, Т записаны в алфавитном порядке с 1. Найдите первый чётный номер слова, не начинающегося на А, Е, К и содержащего Т.',
+              code: `
+from itertools import permutations, product /// product — с повторами, permutations — без повторов
+
+number = 0 /// Порядковый номер слова (с 1)
+for chars in product(sorted('АКЦЕНТ'), repeat=5): /// Перебор строго в алфавитном порядке
+    word = ''.join(chars) /// Склеиваем символы
+    number += 1 /// Увеличиваем номер
+    if number % 2 == 0 and word[0] not in 'АЕК' and 'Т' in word: /// Проверяем условие задачи
+        print(number, word) /// Печатаем номер и слово
+        break /// Первый подходящий (убери break, если нужно последнее слово)
+`,
+              how: [
+                '<code>sorted(...)</code> строит точный алфавитный порядок.',
+                'Убери <code>break</code>, чтобы получить последний подходящий номер.'
+              ],
+              answer: '3890 НАААТ'
+            },
+            {
+              title: 'Числа с запретом соседства цифр',
+              problem:
+                'Сколько 5-значных восьмеричных чисел содержат ровно одну 6, и рядом с ней нет нечётных цифр?',
+              code: `
+from itertools import product /// Все комбинации цифр
+
+k = 0 /// Счётчик чисел
+for p in product('01234567', repeat=5): /// Все 5-символьные наборы 8-ричных цифр
+    s = ''.join(p) /// Собираем строку
+    if s[0] == '0' or s.count('6') != 1: continue /// Без ведущего нуля и ровно одна 6
+    t = s.replace('1', 'X').replace('3', 'X').replace('5', 'X').replace('7', 'X') /// Сводим все нечётные к одному маркеру X
+    if '6X' not in t and 'X6' not in t: k += 1 /// 6 не стоит рядом с нечётной
+print(k) /// Ответ
+`,
+              how: [
+                'Замена всех нечётных цифр на <code>X</code> сводит проверку соседства к двум подстрокам: <code>"6X"</code> и <code>"X6"</code>.'
+              ],
+              answer: '2961'
+            }
+          ],
+          hand: {
+            steps: [
+              'Место слова в списке: замени буквы на цифры <code>0..M−1</code>, переведи из СС с основанием <code>M</code> в десятичную и <strong>прибавь 1</strong>.'
+            ]
+          },
+          theory: [
+            '<strong>Буква Ё:</strong> <code>sorted()</code> ставит Ё отдельно от Е..Ж — задавай алфавит с Ё строкой вручную.',
+            '<strong>Дубли букв при <code>permutations</code>:</strong> оборачивай в <code>set(permutations(...))</code>.'
+          ]
+        },
+        {
+          id: '9',
+          num: '№9',
+          group: 'База и модели (1–13)',
+          title: 'Таблицы',
+          desc: 'Анализ строк числовой таблицы на уникальность, повторы и средние.',
+          python: [
+            {
+              title: '1. Все различны + крайние / средние',
+              problem:
+                'В каждой строке 9.txt числа. Сколько строк, где все числа различны, а удвоенная сумма min и max больше суммы остальных?',
+              code: `
+k = 0 /// Счётчик строк
+for line in open('9.txt'): /// Читаем файл построчно (ODS сохранить как TXT с табуляцией)
+    a = list(map(int, line.split())) /// Список чисел строки
+    if len(set(a)) == len(a): /// Все числа различны
+        b = sorted(a) /// Сортируем по возрастанию
+        if 2 * (b[0] + b[-1]) > sum(b[1:-1]): k += 1 /// Условие на крайние и средние
+print(k) /// Ответ
+`,
+              how: [
+                '<code>len(set(a)) == len(a)</code> проверяет уникальность, <code>b[1:-1]</code> отсекает минимум и максимум.'
+              ]
+            },
+            {
+              title: '2. Ровно две пары повторов',
+              problem:
+                'Сколько строк, где ровно два числа повторяются дважды, остальные различны, и среднее повторяющихся больше среднего всей строки?',
+              code: `
+count = 0 /// Счётчик строк
+for line in open('9.txt'): /// Читаем строки
+    a = list(map(int, line.split())) /// Числа строки
+    doubles = {x for x in a if a.count(x) == 2} /// Числа, встречающиеся ровно 2 раза
+    q1 = len(doubles) == 2 and len(set(a)) == 5 /// Ровно 2 пары и 3 уникальных
+    q2 = sum(doubles) / 2 > sum(a) / len(a) /// Среднее парных > среднего строки
+    if q1 and q2: count += 1 /// Оба условия выполнены
+print(count) /// Ответ
+`,
+              how: [
+                'Для любых других схем повторений используй маску частот: <code>sorted(a.count(x) for x in set(a)) == [1, 1, 2, 3]</code>.'
+              ]
+            },
+            {
+              title: '3. Второй по величине (nlargest)',
+              problem:
+                'Сколько строк, где есть кратное 3, а сумма двух минимальных больше второго по величине уникального числа?',
+              code: `
+from heapq import nlargest /// Поиск k наибольших элементов
+
+k = 0 /// Счётчик строк
+for line in open('./9.txt'): /// Читаем файл
+    a = [int(x) for x in line.split()] /// Список чисел строки
+    b = sorted(a) /// Отсортированные числа
+    q1 = any(x % 3 == 0 for x in a) /// Есть кратное 3
+    q2 = len(set(a)) > 1 and (b[0] + b[1]) > nlargest(2, set(a))[1] /// Сумма 2 мин. > второго по величине уникального
+    if q1 and q2: k += 1 /// Засчитываем строку
+print(k) /// Ответ
+`,
+              how: [
+                '<code>nlargest(2, set(a))[1]</code> безопасно достаёт второе по величине уникальное значение.'
+              ]
+            }
+          ],
+          excel: {
+            intro:
+              'Альтернатива без экспорта в TXT прямо в LibreOffice Calc / Excel:',
+            steps: [
+              'Справа от чисел (<code>H1:M1</code>) посчитай частоты: <code>=СЧЁТЕСЛИ($A1:$F1; A1)</code>.',
+              'Сумма частот строки задаёт тип повторов: 6 = все разные, 8 = пара, 10 = две пары, 12 = тройка.',
+              'Проверь условие через <code>=ЕСЛИ(И(...); 1; 0)</code> и просуммируй столбец.'
+            ],
+            formulas: [
+              {
+                label: 'Частота числа A1 в строке A1:F1',
+                code: '=СЧЁТЕСЛИ($A1:$F1;A1)'
+              },
+              {
+                label: 'Второе по величине число строки',
+                code: '=НАИБОЛЬШИЙ(A1:F1;2)'
+              },
+              {
+                label: 'Среднее только повторяющихся чисел',
+                code: '=СРЗНАЧЕСЛИ(H1:M1;">1";A1:F1)'
+              }
+            ]
+          },
+          theory: [
+            '<strong>Экспорт из Calc в 9.txt:</strong> Файл → Сохранить как → «Текст CSV (.csv)», разделитель <code>{Tab}</code>. В Python <code>split()</code> съедает и табы, и пробелы.'
+          ]
+        },
+        {
+          id: '10',
+          num: '№10',
+          group: 'База и модели (1–13)',
+          title: 'Поиск в файле',
+          desc: 'Подсчёт вхождений слова в текстовом редакторе (Word / Writer).',
+          hand: {
+            steps: [
+              'Открой документ и нажми <code>Ctrl + H</code> → «Больше» / «Параметры».',
+              'Отметь <strong>«Только слово целиком»</strong> (чтобы «долг» не нашёлся в «долгий»).',
+              'Отметь <strong>«Учитывать регистр»</strong>, если важна заглавная или строчная буква.',
+              '<strong>Проверь сноски, оглавление и колонтитулы!</strong> В Word «Найти в → Основной документ» исключает сноски.'
+            ],
+            note: 'В LibreOffice Writer «Найти все» сразу подсвечивает все совпадения и показывает точное количество.'
+          },
+          python: [
+            {
+              title: 'Проверка .txt через регулярки (re)',
+              problem:
+                'Сколько раз слово «долг» (в любом регистре) встречается в тексте как отдельное слово?',
+              code: `
+import re /// Регулярные выражения
+
+text = open('10.txt', encoding='utf-8').read() /// Если кракозябры — замени на encoding='cp1251'
+words = re.findall(r'\\bдолг\\b', text, flags=re.IGNORECASE) /// \\b — строгая граница слова
+print(len(words)) /// Точное количество вхождений
+`,
+              how: [
+                'Убери <code>flags=re.IGNORECASE</code>, если нужен строгий учёт регистра.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Ловушка Ё/Е и дефисов:</strong> слова с «ё» не находятся при поиске через «е», а слова через дефис («кто-то») проверяй глазами.'
+          ]
+        },
+        {
+          id: '11',
+          num: '№11',
+          group: 'База и модели (1–13)',
+          title: 'Серийники',
+          desc: 'Память под идентификаторы с побайтовым округлением вверх.',
+          python: [
+            {
+              title: 'Расчёт памяти для N объектов',
+              problem:
+                'Серийник длиной 20 символов (26 латинских, 10 цифр, 1500 спецсимволов) хранится в минимальном целом числе байт + 12 байт доп. сведений. Сколько Кбайт нужно на 65 536 номеров?',
+              code: `
+from math import ceil, log2 /// Округление вверх и двоичный логарифм
+
+alphabet, length, count, extra = 26 + 10 + 1500, 20, 65536, 12 /// Параметры задачи
+bits = ceil(log2(alphabet)) /// Бит на 1 символ (2^i >= alphabet)
+bytes_id = ceil(length * bits / 8) /// Округление одного ID строго ВВЕРХ до целых байт
+print('Байт/шт:', bytes_id + extra, 'КБ:', (bytes_id + extra) * count / 1024) /// Ответ
+`,
+              how: [
+                'Находим <code>i = ceil(log2(M))</code>, переводим <code>L * i</code> бит в байты с округлением вверх, добавляем доп. сведения.'
+              ],
+              answer: '2560 КБ'
+            }
+          ],
+          hand: {
+            steps: [
+              '<strong>Обратная задача (макс. длина / алфавит):</strong> переведи общий лимит в байты, раздели на число объектов с округлением <strong>ВНИЗ</strong>, вычти доп. байты, умножь на 8.'
+            ]
+          },
+          theory: [
+            '<strong>Состав алфавита:</strong> латиница с регистром = 52, кириллица без Ё = 32, с Ё = 33.'
+          ]
+        },
+        {
+          id: '12',
+          num: '№12',
+          group: 'База и модели (1–13)',
+          title: 'Машина Тьюринга',
+          desc: 'Симулятор бесконечной ленты и анализ таблицы переходов МТ.',
+          python: [
+            {
+              title: 'Универсальный симулятор МТ',
+              problem:
+                'На ленте записана двоичная строка (вокруг λ). Головка стоит правее последней цифры в q0. Дана таблица переходов (символ, сдвиг L/R/S, состояние). Найти число единиц после остановки.',
+              code: `
+from collections import defaultdict /// Бесконечная лента: пустые ячейки автоматически равны 'λ'
+
+def run_tm(word, rules, start_pos=None, start_state='q0'): /// Запуск Машины Тьюринга
+    tape = defaultdict(lambda: 'λ') /// Инициализируем пустую ленту
+    for i, ch in enumerate(word): tape[i] = ch /// Пишем слово с индекса 0
+    pos = len(word) if start_pos is None else start_pos /// По умолчанию головка СПРАВА от слова (проверь условие!)
+    state = start_state /// Начальное состояние
+    while (state, tape[pos]) in rules: /// Пока есть переход в таблице
+        new_sym, move, new_state = rules[(state, tape[pos])] /// Читаем команду
+        tape[pos] = new_sym /// Записываем новый символ
+        pos += {'L': -1, 'R': 1, 'S': 0}[move] /// Сдвигаем головку
+        state = new_state /// Обновляем состояние
+    return ''.join(tape[i] for i in sorted(tape) if tape[i] != 'λ') /// Собираем итог ленты
+
+rules = { /// (состояние, символ) -> (новый_символ, сдвиг, новое_состояние)
+    ('q0', 'λ'): ('λ', 'L', 'q1'), /// Из q0 шаг влево в q1
+    ('q1', '0'): ('1', 'L', 'q1'), /// Замена 0 -> 1 и влево
+    ('q1', '1'): ('0', 'S', 'q2'), /// Замена 1 -> 0 и стоп (для q2 нет правил)
+    ('q1', 'λ'): ('1', 'S', 'q2'), /// На левом краю пишем 1 и стоп
+}
+
+res = run_tm('10011000', rules) /// Запуск на строке (или в цикле по длине)
+print(res, 'единиц:', res.count('1')) /// Итог
+`,
+              how: [
+                'Для конечного состояния просто не добавляй правил в <code>rules</code> — цикл остановится сам.',
+                'Проверяй старт головки: справа на пустой клетке — <code>len(word)</code>, слева — <code>-1</code>, на первой цифре — <code>0</code>.'
+              ],
+              answer: '10010111 (единиц: 5)'
+            }
+          ],
+          hand: {
+            steps: [
+              'Если строка из 1000 символов — прогони симулятор на строках длины 5–10 и выведи формулу закономерности.',
+              'Частые операции МТ: инверсия битов, <code>+1 / −1</code> в двоичной СС, обнуление до первого <code>0</code> или <code>1</code>.'
+            ]
+          },
+          theory: [
+            '<strong>Обозначения сдвига в КИМ:</strong> <code>← / L</code> (влево), <code>→ / R</code> (вправо), <code>· / N / S</code> (на месте).'
+          ]
+        },
+        {
+          id: '13',
+          num: '№13',
+          group: 'База и модели (1–13)',
+          title: 'IP-адреса',
+          desc: 'Адрес сети, подбор масок и перебор узлов через ipaddress.',
+          python: [
+            {
+              title: '1. Адрес сети и сумма октетов',
+              problem:
+                'Для узла 192.168.159.86 с маской 255.255.252.0 найдите адрес сети и сумму его октетов.',
+              code: `
+from ipaddress import ip_network /// Модуль IPv4-сетей
+
+net = ip_network('192.168.159.86/255.255.252.0', strict=False) /// strict=False разрешает передавать адрес узла
+addr = net.network_address /// Адрес сети
+print(addr, sum(map(int, str(addr).split('.')))) /// Адрес сети и сумма октетов
+`,
+              how: [
+                '<code>strict=False</code> сам обнуляет хостовую часть IP.'
+              ],
+              answer: '192.168.156.0 (сумма: 516)'
+            },
+            {
+              title: '2. Подбор маски (префикса)',
+              problem:
+                'Узел 192.75.64.98 принадлежит сети 192.75.64.0. Найдите возможные маски.',
+              code: `
+from ipaddress import ip_network /// Модуль IPv4
+
+for mask in range(33): /// Перебираем префиксы /0../32
+    net = ip_network(f'192.75.64.98/{mask}', strict=False) /// Строим сеть
+    if str(net.network_address) == '192.75.64.0': print(mask, net.netmask) /// Выводим подходящие маски
+`,
+              how: [
+                'Перебор всех 33 префиксов мгновенно находит допустимые маски.'
+              ]
+            },
+            {
+              title: '3. Перебор адресов сети',
+              problem:
+                'Сколько IP-адресов в сети 112.208.0.0/255.255.128.0 имеют число единиц в двоичной записи, кратное 11?',
+              code: `
+from ipaddress import ip_network /// Модуль IPv4
+
+net = ip_network('112.208.0.0/255.255.128.0', strict=False) /// Создаём сеть
+k = 0 /// Счётчик подходящих IP
+for ip in net: /// Все адреса сети (net.hosts() — если без сети и broadcast)
+    if f'{int(ip):032b}'.count('1') % 11 == 0: k += 1 /// Проверяем 32-битную запись
+print(k) /// Ответ
+`,
+              how: [
+                '<code>f"{int(ip):032b}"</code> даёт полную 32-битную строку IP-адреса.'
+              ],
+              answer: '3003'
+            },
+            {
+              title: '4. Количество масок с условием размера',
+              problem:
+                'Сколько масок задают для узла 175.122.80.13 сеть 175.122.80.0 с ≥ 60 адресами?',
+              code: `
+from ipaddress import ip_network /// Модуль IPv4
+
+n = 0 /// Счётчик масок
+for mask in range(33): /// Перебираем префиксы 0..32
+    net = ip_network(f'175.122.80.13/{mask}', strict=False) /// Создаём сеть
+    if str(net.network_address) == '175.122.80.0' and net.num_addresses >= 60: n += 1 /// Проверяем адрес и размер
+print(n) /// Ответ
+`,
+              how: [
+                '<code>net.num_addresses</code> включает сеть и broadcast; для числа узлов бери <code>net.num_addresses - 2</code>.'
+              ],
+              answer: '7'
+            }
+          ],
+          hand: {
+            steps: [
+              'Допустимые октеты маски: <code>0, 128, 192, 224, 240, 248, 252, 254, 255</code>.',
+              'Полезные свойства: <code>net[1]</code> (первый узел), <code>net[-2]</code> (последний узел).'
+            ]
+          },
+          theory: [
+            '<strong>Адреса сети vs узлы:</strong> <code>for ip in net</code> перебирает все адреса; <code>net.hosts()</code> исключает адрес сети и широковещательный.'
+          ]
+        },
+        {
+          id: '14',
+          num: '№14',
+          group: 'Программирование (14–23)',
+          title: 'Системы счисления',
+          desc: 'Степенные выражения и неизвестные цифры в позиционных СС.',
+          python: [
+            {
+              title: '1. Перебор x (максимум нулей)',
+              problem:
+                'Значение 3·27⁹ + 2·27⁶ + 27³ − x записали в 27-ричной СС (1 ≤ x ≤ 27000). Найдите мин. x при макс. числе нулей.',
+              code: `
+a = [] /// Пары (число_нулей, x)
+for x in range(1, 27001): /// Диапазон из условия
+    n = 3 * 27**9 + 2 * 27**6 + 27**3 - x /// Выражение
+    zeros = 0 /// Счётчик нулей
+    while n: /// Делим арифметически (без строк)
+        if n % 27 == 0: zeros += 1 /// Младшая цифра — ноль
+        n //= 27 /// Следующий разряд
+    a.append((zeros, x)) /// Сохраняем пару
+
+max_z = max(a)[0] /// Максимальное число нулей
+print(min(x for z, x in a if z == max_z)) /// Мин. x (для макс. x: print(max(a)[1]))
+`,
+              how: [
+                'Арифметический подсчёт <code>n % 27</code> работает без аллокации строк и намного быстрее.'
+              ],
+              answer: '27'
+            },
+            {
+              title: '2. Неизвестная цифра X',
+              problem:
+                'В 27-ричной СС найдите x, при котором 123x24₂₇ + 135x78₂₇ кратно 26, и выведите частное.',
+              code: `
+import string /// Алфавит цифр 0-9a-z
+
+b = 27 /// Основание СС
+al = string.printable[:b] /// Допустимые цифры 0..b-1
+for x in range(b): /// Если X стоит на первом месте — начинай с range(1, b)!
+    dx = al[x] /// Символ цифры x
+    n = int(f'123{dx}24', b) + int(f'135{dx}78', b) /// Сумма в 10-й СС
+    if n % 26 == 0: print(x, n // 26) /// Цифра x и частное
+`,
+              how: [
+                'Для оснований <code>2..36</code> хватает <code>string.printable[:b]</code> и <code>int(..., b)</code>.'
+              ]
+            },
+            {
+              title: '3. Функция to_base(n, b)',
+              problem:
+                'Итеративный перевод числа n в строку в системе b (2 ≤ b ≤ 36).',
+              code: `
+import string /// Алфавит
+
+def to_base(n, b): /// Перевод n >= 0 в строку в СС b
+    if n == 0: return '0' /// Отдельно обрабатываем ноль
+    al, s = string.printable[:b], '' /// Алфавит и строка-аккумулятор
+    while n: s, n = al[n % b] + s, n // b /// Набираем цифры справа налево
+    return s /// Готовая запись
+`,
+              how: [
+                'Не использует рекурсию и мгновенно переводит большие степени.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Основание > 36:</strong> <code>int(s, b)</code> не сработает — считай значение суммой степеней: <code>d0*b**k + ...</code>.'
+          ]
+        },
+        {
+          id: '15',
+          num: '№15',
+          group: 'Программирование (14–23)',
+          title: 'Логика',
+          desc: 'Делимость, две переменные (x, y), отрезки A = [l, r] и побитовое И (&).',
+          python: [
+            {
+              title: 'Тип 1: Делимость',
+              problem:
+                'Найдите наибольшее натуральное A, при котором (x % A == 0) ∨ ((x ∈ [70; 90]) → (x % 22 ≠ 0)) тождественно истинно.',
+              code: `
+LO, HI, K = 70, 90, 22 /// Константы условия
+
+def inB(n): return LO <= n <= HI /// Проверка попадания в отрезок B
+def f(x, A): return (x % A == 0) or (inB(x) <= (x % K != 0)) /// Логическая формула
+
+ans = [A for A in range(1, 1000) if all(f(x, A) for x in range(1, 10**4))] /// Все подходящие A
+print(max(ans)) /// Наибольшее A (или min(ans))
+`,
+              how: [
+                'Обратный вариант с <code>break</code>: <code>for A in range(1000, 0, -1)</code> и выход на первом подходящем.'
+              ],
+              answer: '88'
+            },
+            {
+              title: 'Тип 2: Две переменные (x, y)',
+              problem:
+                'Найдите наибольшее целое A, при котором (x + y ≤ 27) ∨ (y ≤ x − 1) ∨ (y ≥ A) истинно для всех натуральных x, y.',
+              code: `
+def f(x, y, A): return (x + y <= 27) or (y <= x - 1) or (y >= A) /// Выражение условия
+
+for A in range(1000, 0, -1): /// Вниз для наибольшего (вверх range(0, 1000) для наименьшего)
+    if all(f(x, y, A) for y in range(1, 1000) for x in range(1, 1000)): /// Проверь: с 1 (натуральные) или с 0 (неотрицательные)!
+        print(A) /// Найденное A
+        break /// Выход
+`,
+              how: [
+                'Диапазон x и y всегда бери с запасом выше всех констант условия.'
+              ],
+              answer: '14'
+            },
+            {
+              title: 'Тип 3: Отрезок A = [l, r]',
+              problem:
+                'Даны B = [32; 425], C = [130; 480], D = [290; 575]. Найдите наибольшую длину A, при которой ((¬C ∨ ¬D) ∧ A ∧ ¬B) тождественно ложно.',
+              code: `
+def inB(n): return 32 <= n <= 425 /// Отрезок B
+def inC(n): return 130 <= n <= 480 /// Отрезок C
+def inD(n): return 290 <= n <= 575 /// Отрезок D
+def f(x, A): return ((not inC(x)) or (not inD(x))) and (x in A) and not inB(x) /// Формула (нужно тождественно ложно)
+
+n = 0 /// Максимальная длина
+for l in range(1000): /// Левая граница
+    for r in range(l, 1000): /// Правая граница
+        A = range(l, r + 1) /// Отрезок [l, r]
+        if all(not f(x, A) for x in range(1000)): n = max(n, r - l) /// Обновляем макс. длину
+        else: break /// Дальше расширять r бесполезно
+print(n) /// Ответ
+`,
+              how: [
+                'Длина вещественного отрезка <code>[l, r]</code> равна <code>r - l</code>. Для наименьшей длины делай <code>break</code> на первом успехе.'
+              ],
+              answer: '393'
+            },
+            {
+              title: 'Тип 4: Побитовое И (&)',
+              problem:
+                'Найдите наименьшее неотрицательное A для ((x & 52 ≠ 0) ∧ (x & 48 = 0)) → (x & A ≠ 0).',
+              code: `
+def f(x, A): return (((x & 52) != 0) and ((x & 48) == 0)) <= ((x & A) != 0) /// Побитовые операции строго в скобках
+
+for A in range(1000): /// Снизу вверх для наименьшего A
+    if all(f(x, A) for x in range(1000)): /// Перебор x
+        print(A) /// Наименьшее A
+        break /// Выход
+`,
+              how: [
+                'Первый найденный <code>A</code> при движении вверх — минимальный.'
+              ],
+              answer: '4'
+            }
+          ],
+          hand: {
+            steps: [
+              'При возможных дробных границах отрезков проверяй точки <code>x / 2</code> (шаг 0.5) или рисуй прямую.',
+              'Переписывай <code>A → B</code> как <code>¬A ∨ B</code> и смотри, где известная часть даёт 0.'
+            ]
+          },
+          theory: [
+            '<strong>Проверка диапазона:</strong> если ответ равен краю цикла (<code>0</code> или <code>999</code>) — расширь границы перебора.'
+          ]
+        },
+        {
+          id: '16',
+          num: '№16',
+          group: 'Программирование (14–23)',
+          title: 'Рекурсия',
+          desc: 'Рекуррентные функции при больших n через lru_cache и прогрев.',
+          python: [
+            {
+              title: 'lru_cache + прогрев снизу вверх',
+              problem:
+                'F(1) = 1; F(n) = n · F(n − 1) при n > 1. Вычислите (F(3038) + 5 · F(3037)) // F(3036).',
+              code: `
+from functools import lru_cache /// Кэширование значений функции
+from sys import setrecursionlimit /// Лимит глубины рекурсии
+
+setrecursionlimit(20000) /// Поднимаем лимит стека
+
+@lru_cache(None) /// Запоминаем каждый F(n)
+def F(n): /// Определение функции
+    if n == 1: return 1 /// Базовый случай
+    return n * F(n - 1) /// Рекуррентное соотношение
+
+for n in range(1, 3039): F(n) /// Прогрев снизу вверх (исключает RecursionError)
+
+print((F(3038) + 5 * F(3037)) // F(3036)) /// Целочисленное деление // обязательно для больших чисел!
+`,
+              how: [
+                'Прогрев цикла делает реальную глубину каждого вызова равной 1.',
+                '<code>//</code> сохраняет точную длинную арифметику без перевода во <code>float</code>.'
+              ],
+              answer: '9241561'
+            }
+          ],
+          hand: {
+            steps: [
+              'Если n ≥ 10⁶ — раскрой 2–3 шага на бумаге: дроби вроде <code>F(3038) / F(3036)</code> сокращаются до пары множителей.'
+            ]
+          },
+          theory: [
+            '<strong>Обратная рекурсия (F(n) через F(n+1)):</strong> если база при больших n (например <code>n >= 5000</code>), прогревай цикл <strong>вниз</strong>: <code>range(5000, 0, -1)</code>.'
+          ]
+        },
+        {
+          id: '17',
+          num: '№17',
+          group: 'Программирование (14–23)',
+          title: 'Ряд чисел',
+          desc: 'Анализ пар и троек соседних элементов последовательности из файла.',
+          python: [
+            {
+              title: 'Проход по соседним парам',
+              problem:
+                'В 17.txt последовательность целых чисел. Найдите количество и макс. сумму соседних пар, где хотя бы одно число даёт остаток от деления на 33, равный минимуму последовательности.',
+              code: `
+a = [int(x) for x in open('17.txt')] /// Читаем числа из файла
+mn = min(a) /// Глобальный минимум последовательности
+ans = [] /// Суммы подходящих пар
+
+for i in range(len(a) - 1): /// До предпоследнего (для троек: len(a) - 2)
+    x, y = a[i], a[i + 1] /// Текущая пара
+    if x % 33 == mn or y % 33 == mn: ans.append(x + y) /// Проверка и сохранение суммы
+
+print(len(ans), max(ans)) /// Количество и макс. сумма
+`,
+              how: [
+                'Сначала считаем глобальную величину (<code>mn</code>), затем одним проходом проверяем пары.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Отрицательные числа:</strong> в Python <code>(-17) % 10 == 3</code>! Для последней цифры и разрядности всегда бери <code>abs(x) % 10</code> и <code>100 <= abs(x) <= 999</code>.',
+            '<strong>«Ровно одно из пары/тройки»:</strong> удобно писать как <code>(cond(x) + cond(y)) == 1</code>.'
+          ]
+        },
+        {
+          id: '18',
+          num: '№18',
+          group: 'Программирование (14–23)',
+          title: 'Робот',
+          desc: 'Динамическое программирование на сетке в Excel / Calc с учётом стен.',
+          excel: {
+            intro:
+              'Строим ниже исходной таблицы её пустую копию (сохраняя стены-границы!) для <strong>МАКС</strong>, затем меняем <code class="inline">МАКС</code> на <code class="inline">МИН</code> через <code class="inline">Ctrl+H</code>.',
+            steps: [
+              'Скопируй исходную таблицу ниже, выдели числа в копии и нажми <strong>Delete</strong> — стены останутся.',
+              'В стартовую клетку поставь ссылку на старт оригинала (<code>=A1</code>), заполни 1-ю строку и 1-й столбец.',
+              'Во внутреннюю клетку впиши <code>=МАКС(левая; верхняя) + текущая</code> и вставь на всю область через <strong>Специальную вставку → Только формулы</strong>.',
+              'У стен убери из <code>МАКС</code> недоступную клетку. Для минимума замени <code>МАКС</code> → <code>МИН</code>.'
+            ],
+            formulas: [
+              { label: 'Старт (например, A25)', code: '=A1' },
+              { label: 'Первая строка (B25)', code: '=A25+B1' },
+              { label: 'Первый столбец (A26)', code: '=A25+A2' },
+              { label: 'Внутренняя клетка (B26)', code: '=МАКС(A26;B25)+B2' },
+              {
+                label: 'Под горизонтальной стеной (приход только слева)',
+                code: '=A26+B2'
+              }
+            ],
+            warn: 'Если в условии «во всех конечных тупиковых клетках» — проверь все внутренние тупики у стен, а не только правый нижний угол!'
+          },
+          theory: [
+            '<strong>Защита стен:</strong> никогда не протягивай формулу маркером поверх стен — используй только <code>Специальная вставка → Формулы</code>.'
+          ]
+        },
+        {
+          id: '19-21',
+          num: '№19–21',
+          group: 'Программирование (14–23)',
+          title: 'Камни',
+          desc: 'Теория игр: выигрышные стратегии Пети и Вани за 1–2 хода.',
+          python: [
+            {
+              title: 'Две кучи (уменьшение)',
+              problem:
+                'В первой куче 23 камня, во второй S (11 ≤ S ≤ 33). Ходы: −2 или //2 из любой кучи. Победа при сумме ≤ 33. Найти S для 19, 20, 21.',
+              code: `
+def f(k1, k2, m): /// k1, k2 — камни; m — глубина в полуходах (1/3 Петя, 2/4 Ваня)
+    if k1 + k2 <= 33: return m % 2 == 0 /// Игра окончена: выиграл тот, чей ход завершился
+    if m == 0: return 0 /// Ходы кончились без победы
+    h = [ /// Все допустимые ходы
+        f(k1 - 2, k2, m - 1), /// −2 из 1-й кучи
+        f(k1, k2 - 2, m - 1), /// −2 из 2-й кучи
+        f(k1 // 2, k2, m - 1), /// //2 из 1-й кучи
+        f(k1, k2 // 2, m - 1), /// //2 из 2-й кучи
+    ]
+    return any(h) if m % 2 != 0 else all(h) /// Нам достаточно 1 хода (any), сопернику — все (all)
+
+print('19:', [s for s in range(11, 34) if f(23, s, 2)]) /// 19 (для "неудачного хода Пети" замени else all(h) -> else any(h)!)
+print('20:', [s for s in range(11, 34) if not f(23, s, 1) and f(23, s, 3)]) /// 20: Петя 2-м, но не 1-м
+print('21:', [s for s in range(11, 34) if not f(23, s, 2) and f(23, s, 4)]) /// 21: Ваня 1-м или 2-м, но не гарантированно 1-м
+`,
+              how: [
+                'Для <strong>1 кучи</strong> просто убери <code>k1</code> и оставь <code>f(s, m)</code>.',
+                'Для «после <em>неудачного</em> хода Пети» в №19 поменяй <code>else all(h)</code> на <code>else any(h)</code>, а для №20–21 верни обратно!'
+              ]
+            }
+          ],
+          excel: {
+            intro:
+              'Проверка для 2 куч на увеличение: матрица (строки = 1-я куча, столбцы = 2-я куча).',
+            steps: [
+              'Где сумма ≥ цели — ставь <code>0</code>.',
+              'Есть ход в <code>0</code> → <code>1</code> (П1); все ходы в <code>1</code> → <code>-1</code> (В1).',
+              'Выигрыши Пети со знаком <code>+</code>, Вани — со знаком <code>−</code>.'
+            ]
+          },
+          hand: {
+            steps: [
+              'Иди от конца назад: <strong>П1</strong> (победа за 1 шаг) → <strong>В1</strong> (все ходы в П1) → <strong>П2</strong> (есть ход в В1) → <strong>В1/2</strong> (все ходы в П1/П2).'
+            ]
+          },
+          theory: [
+            '<strong>Запрет повтора хода / большие кучи:</strong> добавь параметр <code>prev</code> и декоратор <code>@lru_cache(None)</code>.'
+          ]
+        },
+        {
+          id: '22',
+          num: '№22',
+          group: 'Программирование (14–23)',
+          title: 'Процессы',
+          desc: 'Параллельное выполнение зависимых процессов в Excel / Calc и Python.',
+          excel: {
+            intro:
+              'Разбей зависимости по столбцам (Данные → Текст по столбцам → разделитель <code class="inline">;</code>), затем вставь нужные формулы.',
+            table: {
+              headers: ['Столбец', 'Содержимое'],
+              rows: [
+                ['A', 'ID процесса'],
+                ['B', 'Время (длительность)'],
+                ['C–E', 'Зависимости (до трёх; при 4+ столбцы сдвигаются)'],
+                ['F', 'Конец процесса'],
+                ['G', 'Начало процесса'],
+                ['H', 'Флаг условия (1 или 0)']
+              ]
+            },
+            formulas: [
+              {
+                label: 'Конец процесса (2 зависимости: C, D; конец в E)',
+                code: '=МАКС(ЕСЛИОШИБКА(ВПР(C2;$A:$E;5;0);0);ЕСЛИОШИБКА(ВПР(D2;$A:$E;5;0);0))+B2'
+              },
+              {
+                label: 'Конец процесса (3 зависимости: C, D, E; конец в F)',
+                code: '=МАКС(ЕСЛИОШИБКА(ВПР(C2;$A:$F;6;0);0);ЕСЛИОШИБКА(ВПР(D2;$A:$F;6;0);0);ЕСЛИОШИБКА(ВПР(E2;$A:$F;6;0);0))+B2'
+              },
+              {
+                label: 'С задержкой D после зависимости',
+                code: '=МАКС(ЕСЛИОШИБКА(ВПР(C2;$A$2:$F$26;6;0)+D;0);ЕСЛИОШИБКА(ВПР(D2;$A$2:$F$26;6;0)+D;0))+B2'
+              },
+              { label: 'Начало процесса (G2)', code: '=F2-B2+1' },
+              {
+                label: 'Флаг: начнётся ≥ a и закончится ≤ b',
+                code: '=ЕСЛИ(И(G2>=a;F2<=b);1;0)'
+              },
+              {
+                label: 'Флаг: выполняется в момент t',
+                code: '=ЕСЛИ(И(G2<=t;F2>=t);1;0)'
+              },
+              {
+                label: 'Флаг: только начнётся в [a; b]',
+                code: '=ЕСЛИ(И(G2>=a;G2<=b);1;0)'
+              },
+              {
+                label: 'Флаг: только закончится в [a; b]',
+                code: '=ЕСЛИ(И(F2>=a;F2<=b);1;0)'
+              },
+              {
+                label: 'Флаг: завершится за первые t мс',
+                code: '=ЕСЛИ(F2<=t;1;0)'
+              },
+              {
+                label: 'Ответ: число подходящих процессов',
+                code: '=СУММ(H2:H26)'
+              },
+              {
+                label: 'Обратная: мин. время завершения k процессов',
+                code: '=НАИМЕНЬШИЙ(F2:F26;k)'
+              },
+              {
+                label: 'Обратная: завершение всех процессов',
+                code: '=МАКС(F2:F26)'
+              }
+            ],
+            warn: 'Расширяй диапазон ($2:$26), если строк больше 25. Нумерация миллисекунд обычно с 1.'
+          },
+          python: [
+            {
+              title: 'Альтернатива на Python (из TSV)',
+              problem:
+                'Расчёт времени завершения всех зависимых процессов без Excel.',
+              code: `
+end, tasks = {0: 0}, {} /// end: ID -> время окончания; tasks: ID -> (длительность, зависимости)
+
+for line in open('22.txt').readlines()[1:]: /// Пропускаем заголовок
+    pid, dur, deps = line.strip().split('\\t') /// Делим по табуляции
+    tasks[int(pid)] = (int(dur), [int(x) for x in deps.split(';')]) /// Сохраняем процесс
+
+def finish(pid): /// Рекурсивный расчёт конца процесса
+    if pid not in end: end[pid] = max(finish(d) for d in tasks[pid][1]) + tasks[pid][0] /// Конец = макс. зависимость + длительность
+    return end[pid] /// Возвращаем время окончания
+
+print('Все процессы:', max(finish(pid) for pid in tasks)) /// Общее время
+`,
+              how: [
+                'Мемоизация в <code>end</code> работает даже при произвольном порядке ID в файле.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Максимум одновременных процессов:</strong> построй в Excel линейку 1, 2, 3... вправо и поставь <code>=ЕСЛИ(И($G2<=I$1; $F2>=I$1); 1; 0)</code> + <code>=СУММ(...)</code> снизу.'
+          ]
+        },
+        {
+          id: '23',
+          num: '№23',
+          group: 'Программирование (14–23)',
+          title: 'Исполнители',
+          desc: 'Количество программ (траекторий) с обязательными и запрещёнными числами.',
+          python: [
+            {
+              title: 'Подсчёт траекторий с ограничениями',
+              problem:
+                'Команды: −3, −9, //3. Сколько программ переводят 86 в 15, проходя через 47 и избегая 30, 52, 57?',
+              code: `
+def f(n, k): /// Число программ из n в k
+    if n < k or n in (30, 52, 57): return 0 /// Проскочили цель или попали в запрещённое число
+    if n == k: return 1 /// Дошли до цели
+    return f(n - 3, k) + f(n - 9, k) + f(n // 3, k) /// Сумма переходов по командам
+
+print(f(86, 47) * f(47, 15)) /// Обязательная точка 47: перемножаем части пути
+`,
+              how: [
+                'Если команды <em>увеличивают</em> число (+1, *2), поменяй <code>n &lt; k</code> на <code>n &gt; k</code>.',
+                'Особые операции (например, обмен цифр) выноси в отдельную функцию и вызывай внутри <code>return</code>.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Условие «хотя бы через A или B»:</strong> <code>через A + через B − через (A и B)</code>.',
+            '<strong>Запрет двух одинаковых команд подряд:</strong> добавь параметр <code>last</code> и <code>@lru_cache(None)</code>.'
+          ]
+        },
+        {
+          id: '24',
+          num: '№24',
+          group: 'C часть (24–27)',
+          title: 'Строки',
+          desc: 'Самая длинная подстрока: два указателя, split и регулярные выражения.',
+          python: [
+            {
+              title: '1. Два указателя (не более K символов)',
+              problem:
+                'Найдите максимальную длину подстроки из 24.txt, содержащей не более 100 букв A.',
+              code: `
+s = open('24.txt').read().strip() /// Читаем строку
+l = cnt = best = 0 /// Левая граница, счётчик, ответ
+
+for r in range(len(s)): /// Двигаем правую границу
+    if s[r] == 'A': cnt += 1 /// Добавляем правый символ
+    while cnt > 100: /// Сжимаем окно при переполнении
+        if s[l] == 'A': cnt -= 1 /// Убираем левый символ
+        l += 1 /// Сдвигаем левую границу
+    best = max(best, r - l + 1) /// Обновляем макс. длину
+print(best) /// Ответ
+`,
+              how: [
+                'Линейное время <code>O(n)</code> даже на файлах в несколько мегабайт.'
+              ]
+            },
+            {
+              title: '2. Запрещённая пара (while + replace)',
+              problem:
+                'Найдите макс. длину подстроки, где никакие две буквы P не стоят рядом.',
+              code: `
+s = open('24.txt').read().strip() /// Загружаем строку
+while 'PP' in s: s = s.replace('PP', 'P P') /// Цикл обязателен для троек PPP -> P P P!
+print(max(len(x) for x in s.split())) /// Максимальная длина валидного куска
+`,
+              how: [
+                'Один <code>replace</code> превратит <code>PPP</code> в <code>P PP</code>; цикл <code>while</code> разрывает все наложения.'
+              ]
+            },
+            {
+              title: '3. Арифметические выражения (regex)',
+              problem:
+                'Найдите максимальную длину корректного арифметического выражения из целых чисел без ведущих нулей и знаков +, *.',
+              code: `
+import re /// Регулярные выражения
+
+s = open('24.txt').read().strip() /// Читаем файл
+num = r'(?:[1-9][0-9]*|0)' /// Число без ведущих нулей
+pattern = rf'{num}(?:[+*]{num})*' /// Корректная цепочка операций
+print(max(len(m) for m in re.findall(pattern, s))) /// Длина самого длинного выражения
+`,
+              how: [
+                '<code>(?:...)</code> — незахватывающая группа, чтобы <code>findall</code> возвращал всё выражение целиком.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Перекрытие в regex:</strong> если валидные подстроки могут накладываться друг на друга — используй lookahead <code>(?=...)</code>.'
+          ]
+        },
+        {
+          id: '25',
+          num: '№25',
+          group: 'C часть (24–27)',
+          title: 'Маски и делители',
+          desc: 'Факторизация, делители до √n и фильтрация по маскам fnmatch.',
+          python: [
+            {
+              title: '1. Делители и простые множители',
+              problem:
+                'M — сумма минимального и максимального нетривиальных делителей (0 для простых). Найдите первые 5 чисел > 700 000, где M оканчивается на 4.',
+              code: `
+def isPrime(n): /// Раскладывает n на список простых делителей
+    for d in range(2, int(n**0.5) + 1): /// Ищем делитель до √n
+        if n % d == 0: return [d] + isPrime(n // d) /// Нашли — раскладываем частное
+    return [n] /// Простое число
+
+def M(n): /// Сумма мин. и макс. нетривиальных делителей
+    dels = [] /// Для суммы/кол-ва ВСЕХ делителей используй set()!
+    for x in range(2, int(n**0.5) + 1): /// Перебор до √n
+        if n % x == 0: dels += [x, n // x] /// Добавляем оба парных делителя
+    return max(dels) + min(dels) if dels else 0 /// Крайние делители или 0
+
+k = 0 /// Счётчик находок
+for i in range(700001, 10**7): /// Перебираем числа > 700 000
+    m = M(i) /// Считаем M(i)
+    if m % 10 == 4: /// Оканчивается на 4
+        print(i, m) /// Вывод пары
+        k += 1 /// Счётчик +1
+        if k == 5: break /// Нужны первые 5
+`,
+              how: [
+                'Перебор до <code>int(n**0.5) + 1</code> работает за <code>O(√n)</code>.'
+              ]
+            },
+            {
+              title: '2. Маски чисел (fnmatch)',
+              problem:
+                'Найдите все числа ≤ 10¹⁰ по маске 64*2?1?8?, кратные 7546.',
+              code: `
+from fnmatch import fnmatch /// Маски: * — любые цифры, ? — ровно одна цифра
+
+for x in range(0, 10**10, 7546): /// Идём сразу с шагом делителя!
+    if fnmatch(str(x), '64*2?1?8?'): print(x, x // 7546) /// Число и частное
+`,
+              how: ['Шаг <code>7546</code> ускоряет перебор в 7546 раз.']
+            }
+          ],
+          theory: [
+            '<strong>Полные квадраты:</strong> если нужно количество или сумма <em>всех</em> делителей — обязательно делай <code>dels = set()</code>, иначе корень посчитается дважды.'
+          ]
+        },
+        {
+          id: '26',
+          num: '№26',
+          group: 'C часть (24–27)',
+          title: 'Жадные алгоритмы',
+          desc: '12 основных типов ЕГЭ: камеры, бюджет, матрёшка, пары, интервалы, серверы, конвейер, зал, серии, рейтинг, банкомат, окна.',
+          python: [
+            {
+              title: '0. Камеры хранения',
+              problem:
+                'В 1-й строке K ячеек, во 2-й N пассажиров, далее пары (l, r). Багаж кладётся в свободную ячейку с мин. номером; после r ячейка свободна с r + 1. Найти число обслуженных и последнюю ячейку.',
+              code: `
+f = open('26.txt') /// Сначала открой файл глазами: проверь порядок K и N!
+k, n = int(f.readline()), int(f.readline()) /// Ячейки и пассажиры
+bags = sorted(tuple(map(int, f.readline().split())) for _ in range(n)) /// Сортируем по приходу l
+
+cells = [0] * k /// Время освобождения каждой ячейки
+cnt = last_cell = 0 /// Обслуженные и номер последней ячейки
+
+for l, r in bags: /// По порядку прихода
+    for i in range(k): /// Ищем первую свободную ячейку
+        if cells[i] < l: /// Ставь <= l, если можно занять в ту же минуту!
+            cells[i], cnt, last_cell = r, cnt + 1, i + 1 /// Занимаем ячейку
+            break /// К следующему пассажиру
+
+print(cnt, last_cell) /// Ответ
+`,
+              how: [
+                'Главное отличие версий: строгое <code>&lt; l</code> (со следующей минуты) vs <code>&lt;= l</code> (в ту же минуту).'
+              ]
+            },
+            {
+              title: '1. Бюджет и скидки',
+              problem:
+                '1а: макс. товаров ≤ S + макс. замена последнему. 1б: скидка на один самый дорогой. 1в: каждый m-й со скидкой (магазин vs покупатель).',
+              code: `
+from math import ceil /// Округление вверх при скидках
+
+f = open('26.txt') /// Открываем файл
+s, n = map(int, f.readline().split()) /// Проверь порядок S и N!
+a = sorted(int(f.readline()) for _ in range(n)) /// Цены по возрастанию
+
+k = sm = 0 /// 1а: максимум товаров <= S
+for x in a: /// Берём самые дешёвые
+    if sm + x > s: break /// Бюджет кончился
+    sm, k = sm + x, k + 1 /// Обновляем сумму и счётчик
+
+rem = s - (sm - a[k - 1]) /// Бюджет на замену последнего
+print(k, max(x for x in a if x <= rem), s - sm) /// Кол-во, макс. замена, остаток
+
+pay = 0.8 /// 1б: скидка на один самый дорогой (20% -> 0.8; 50% -> 0.5)
+pref = [0] /// Префиксные суммы цен
+for x in a: pref.append(pref[-1] + x) /// Заполняем префиксы
+
+k = best = 0 /// Макс. кол-во и макс. товар со скидкой
+for i in range(1, n + 1): /// Пробуем взять i самых дешёвых
+    if pref[i - 1] + a[i - 1] * pay <= s: k = i /// Хватает бюджета
+    else: break /// Больше не влезет
+for x in a[k - 1:]: /// Кандидаты на замену самого дорогого
+    if pref[k - 1] + x * pay <= s: best = x /// Обновляем лучший
+print(k, best) /// Проверь: нужна цена best или best * pay
+
+m, pay = 3, 0.5 /// 1в: каждый m-й со скидкой
+shop = sum(a) - sum(a[:n // m]) * (1 - pay) /// Выгодно магазину (1 чек)
+buyer = sum(a) - sum(a[::-1][m - 1::m]) * (1 - pay) /// Выгодно покупателю (чеки по m дорогих)
+print(ceil(shop), ceil(buyer)) /// Проверь округление (ceil / int)
+`,
+              how: [
+                'В 1в магазину выгодно скинуть с <code>n // m</code> самых дешёвых, покупателю — бить чеки по <code>m</code> начиная с самых дорогих.'
+              ]
+            },
+            {
+              title: '2–3. Матрёшка и пары (2 указателя)',
+              problem:
+                'Коробки с разницей ≥ d; по 2 предмета в контейнер ≤ S; макс. непересекающихся пар с разницей ≤ d.',
+              code: `
+a = [int(x) for x in open('26.txt').read().split()[1:]] /// Читаем размеры/массы
+d, s = 3, 100 /// Параметры задачи (разница d и вместимость S)
+
+a.sort(reverse=True) /// 2: по убыванию -> макс. длина И макс. самая маленькая коробка
+chain = [a[0]] /// Стартуем с самой большой
+for x in a[1:]: /// Проходим к меньшим
+    if chain[-1] - x >= d: chain.append(x) /// Вкладываем
+print(len(chain), chain[-1]) /// Длина и самая маленькая
+
+a.sort() /// 3а: мин. контейнеров (по 2 предмета <= S)
+i, j, cnt = 0, len(a) - 1, 0 /// Самый лёгкий и самый тяжёлый
+while i <= j: /// Пока остались предметы
+    if i < j and a[i] + a[j] <= s: i += 1 /// Подкладываем лёгкий к тяжёлому
+    j, cnt = j - 1, cnt + 1 /// Тяжёлый всегда уходит
+print(cnt) /// Минимум контейнеров
+
+i = pairs = 0 /// 3б: макс. непересекающихся пар с разницей <= d
+while i + 1 < len(a): /// Проверяем соседей
+    if a[i + 1] - a[i] <= d: pairs, i = pairs + 1, i + 2 /// Засчитываем пару и шагаем на 2
+    else: i += 1 /// Иначе на 1
+print(pairs) /// Максимум пар
+`,
+              how: [
+                'В матрёшке сортировка по убыванию одновременно максимизирует и количество, и внутреннюю коробку.'
+              ]
+            },
+            {
+              title: '4. Интервалы (расписание и покрытие)',
+              problem:
+                '4а: макс. непересекающихся мероприятий + самый поздний старт последнего. 4б: мин. интервалов для покрытия [L, R].',
+              code: `
+seg = [tuple(map(int, line.split())) for line in open('26.txt').readlines()[1:]] /// Пары (l, r)
+
+seg.sort(key=lambda t: t[1]) /// 4а: сортировка строго по КОНЦУ
+taken = [] /// Отобранные мероприятия
+for l, r in seg: /// Жадный отбор
+    if not taken or l >= taken[-1][1]: taken.append((l, r)) /// Ставь >, если касание запрещено
+
+prev_end = taken[-2][1] /// Конец предпоследнего
+max_start = max(l for l, r in seg if l >= prev_end) /// Поздний старт последнего
+print(len(taken), max_start, max_start - prev_end) /// Кол-во, поздний старт, перерыв
+
+L, R = 0, 1000 /// 4б: мин. интервалов для покрытия [L, R]
+seg.sort() /// Сортировка по началу
+cur, i, cnt = L, 0, 0 /// Текущая граница, индекс, счётчик
+while cur < R: /// Пока не дошли до R
+    far = cur /// Макс. прыжок вправо
+    while i < len(seg) and seg[i][0] <= cur: far, i = max(far, seg[i][1]), i + 1 /// Все стартующие <= cur
+    if far == cur: break /// Дырка — не покрыть
+    cur, cnt = far, cnt + 1 /// Прыгаем дальше
+print(cnt) /// Минимум отрезков
+`,
+              how: [
+                'Расписание — сортировка по <strong>концу</strong>; покрытие отрезка — по <strong>началу</strong>.'
+              ]
+            },
+            {
+              title: '5. Серверы, пик нагрузки и очередь',
+              problem:
+                '5а: пик одновременной нагрузки и его длительность. 5б: мин. серверов. 5в: мин. ожидание в очереди.',
+              code: `
+from collections import Counter /// Сканирующая прямая
+from heapq import heappush, heapreplace /// Мин-куча для серверов
+
+seg = [tuple(map(int, line.split())) for line in open('26.txt').readlines()[1:]] /// Интервалы (l, r)
+
+ev = Counter() /// 5а: события нагрузки
+for l, r in seg: ev[l], ev[r + 1] = ev[l] + 1, ev[r + 1] - 1 /// r + 1 если конец включительно; иначе ev[r]
+
+times = sorted(ev) /// Ключевые моменты времени
+cur = mx = mx_time = 0 /// Текущая нагрузка, пик, суммарное время пика
+for i, t in enumerate(times): /// Сканируем по времени
+    cur += ev[t] /// Обновляем нагрузку
+    if cur > mx: mx, mx_time = cur, 0 /// Новый пик
+    if cur == mx and i + 1 < len(times): mx_time += times[i + 1] - t /// Длина участка пика
+print(mx, mx_time) /// Пик и его длительность
+
+h = [] /// 5б: мин. число серверов
+for l, r in sorted(seg): /// По старту
+    if h and h[0] < l: heapreplace(h, r) /// Освободился самый ранний (<= l по условию)
+    else: heappush(h, r) /// Добавляем сервер
+print(len(h)) /// Кол-во серверов
+
+t = sorted(int(x) for x in open('26.txt').read().split()[1:]) /// 5в: очередь от короткого к длинному
+wait = cur = 0 /// Суммарное ожидание и время
+for x in t: wait, cur = wait + cur, cur + x /// Накапливаем ожидание
+print(wait) /// Минимальное ожидание
+`,
+              how: [
+                'Сканирующая прямая на <code>Counter</code> работает при координатах до <code>10⁹</code> без массива минут.'
+              ]
+            },
+            {
+              title: '6. Конвейер (шлифовка / окраска)',
+              problem:
+                'Даны t1 (шлифовка -> в начало ленты) и t2 (окраска -> в конец). Сортировка по min(t1, t2). Найти последнюю деталь и число деталей перед ней.',
+              code: `
+items = [] /// (мин_время, сторона, номер_детали)
+for i, line in enumerate(open('26.txt').readlines()[1:], 1): /// Детали с 1
+    t1, t2 = map(int, line.split()) /// Времена операций
+    items.append((min(t1, t2), 0 if t1 < t2 else 1, i)) /// 0 — начало, 1 — конец
+items.sort() /// Сортируем по мин. времени
+
+left, right = [], [] /// Начало и конец ленты
+for _, side, idx in items: /// Раскладываем по сторонам
+    if side == 0: left.append(idx) /// В начало
+    else: right.append(idx) /// В конец
+
+last_side, last_idx = items[-1][1], items[-1][2] /// Последняя деталь
+print(last_idx, len(left) - 1 if last_side == 0 else len(left)) /// Номер и кол-во деталей перед ней
+`,
+              how: [
+                'Последняя деталь попадает ровно на стык <code>left</code> и перевёрнутого <code>right</code>.'
+              ]
+            },
+            {
+              title: '7. Зал: ряды и места',
+              problem:
+                '7а: серии подряд свободных мест ≥ need. 7б: «экран спереди» — два соседних места, перед которыми все ряды свободны.',
+              code: `
+from collections import defaultdict /// Ряд -> множество занятых мест
+
+f = open('26.txt') /// Открываем файл
+N, M, K = map(int, f.readline().split()) /// Ряды, места, занятые
+occ = defaultdict(set) /// Занятые места по рядам
+for _ in range(K): /// Читаем координаты
+    r, c = map(int, f.readline().split()) /// Ряд и место
+    occ[r].add(c) /// Добавляем
+
+def runs(row): /// 7а: серии свободных мест (работает и при M = 10^9)
+    p = [0] + sorted(occ[row]) + [M + 1] /// Убери 0 и M+1, если строго между занятыми!
+    return [(p[i] + 1, p[i + 1] - p[i] - 1) for i in range(len(p) - 1) if p[i + 1] - p[i] > 1] /// (старт, длина)
+
+need = 4 /// Требуемая длина серии
+for row in range(1, N + 1): /// Для наибольшего ряда: range(N, 0, -1)
+    ok = [st for st, ln in runs(row) if ln >= need] /// Подходящие старты
+    if ok:
+        print(row, min(ok)) /// Ряд и мин. место
+        break /// Нашли
+
+top = [N + 1] * (M + 1) /// 7б: ближайший занятый ряд в каждом столбце
+for r in occ:
+    for c in occ[r]: top[c] = min(top[c], r) /// Обновляем минимум столбца
+
+best_row = best_col = 0 /// Лучший ряд и левое место пары
+for c in range(1, M): /// Соседние столбцы (c, c+1)
+    row = min(top[c], top[c + 1]) - 1 /// Макс. свободный спереди ряд
+    if row > best_row: best_row, best_col = row, c /// >= если при равном ряде нужно макс. место
+print(best_row, best_col) /// Ответ
+`,
+              how: [
+                'Барьеры <code>[0]</code> и <code>[M+1]</code> позволяют находить свободные серии за число занятых мест.'
+              ]
+            },
+            {
+              title: '8–9. Серии задач и set / bisect',
+              problem:
+                'Найти ID с самой длинной серией подряд идущих номеров задач (при равенстве — меньший ID). Быстрый поиск пар и отрезков.',
+              code: `
+from bisect import bisect_left, bisect_right /// Бинарный поиск
+from collections import defaultdict /// Группировка по ID
+
+by_id = defaultdict(set) /// ID -> уникальные решённые задачи
+for line in open('26.txt').readlines()[1:]: /// Читаем протокол
+    uid, task = map(int, line.split()) /// ID и номер задачи
+    by_id[uid].add(task) /// Убираем дубли
+
+best_len = best_uid = 0 /// Лучшая серия и победитель
+for uid, tasks in by_id.items(): /// По всем участникам
+    st, cur, mx = sorted(tasks), 1, 1 /// Сортируем задачи
+    for i in range(1, len(st)): /// Считаем серии подряд
+        cur = cur + 1 if st[i] == st[i - 1] + 1 else 1 /// Продлеваем или сбрасываем
+        mx = max(mx, cur) /// Обновляем максимум
+    if mx > best_len or (mx == best_len and uid < best_uid): best_len, best_uid = mx, uid /// Меньший ID при равенстве
+print(best_uid, best_len) /// Ответ
+
+a = sorted(int(x) for x in open('26.txt').read().split()[1:]) /// 9: для set / bisect
+st, d, L, R = set(a), 5, 100, 500 /// Параметры
+print(sum(1 for x in a if x + d in st)) /// Сколько пар (x, x + d)
+print(bisect_right(a, R) - bisect_left(a, L)) /// Сколько элементов в [L; R]
+`,
+              how: [
+                '<code>set</code> защищает от дублей в протоколе, <code>bisect</code> считает элементы в <code>[L; R]</code> за <code>O(log n)</code>.'
+              ]
+            },
+            {
+              title: '10. Рейтинг и полупроходной балл',
+              problem:
+                'N участников и K мест. Сортировка по сумме баллов, затем по сумме плюсов, затем по меньшему ID. Найти последнего гарантированно прошедшего и число полупроходных.',
+              code: `
+f = open('26.txt') /// Протокол участников
+n, k = map(int, f.readline().split()) /// Участники и число мест
+rows = [] /// Кортежи рейтинга
+
+for _ in range(n): /// Читаем строки
+    uid, *scores = map(int, f.readline().split()) /// ID и баллы
+    rows.append((sum(scores), sum(x for x in scores if x > 0), -uid, uid)) /// -uid чтобы при reverse=True меньший ID был выше
+
+rows.sort(reverse=True) /// Сортировка по убыванию баллов и возрастанию ID
+cut = rows[k - 1][:2] /// Граница квоты K
+
+if rows[k][:2] == cut: /// Есть полупроходной балл
+    passed = [r for r in rows if r[:2] > cut] /// Гарантированно прошедшие
+    semi = [r for r in rows if r[:2] == cut] /// Полупроходные
+    print(passed[-1][3], len(semi)) /// Последний прошедший и число полупроходных
+else: print(rows[k - 1][3], 0) /// Полупроходного нет
+`,
+              how: [
+                'Ключ <code>(total, plus, -uid)</code> при <code>reverse=True</code> решает всю многоключевую сортировку одной строкой.'
+              ]
+            },
+            {
+              title: '11. Банкомат (мин. недостижимая сумма)',
+              problem:
+                'Дан набор номиналов монет. Найти минимальную сумму, которую невозможно набрать, и число монет до неё.',
+              code: `
+a = sorted(int(x) for x in open('26.txt').read().split()[1:]) /// Номиналы по возрастанию
+reach = used = 0 /// Достижимый отрезок [1..reach] и число монет
+
+for x in a: /// От меньших к большим
+    if x > reach + 1: break /// Сумму reach + 1 собрать невозможно!
+    reach, used = reach + x, used + 1 /// Расширяем достижимость
+print(reach + 1, used) /// Мин. недостижимая сумма и число монет
+`,
+              how: [
+                'Если умеем собирать <code>1..reach</code>, а новая монета <code>x ≤ reach + 1</code>, то теперь собираем до <code>reach + x</code>.'
+              ]
+            },
+            {
+              title: '12. Окна обслуживания с очередью',
+              problem:
+                'K окон, лимит очереди Q. Клиент (t, dur) выбирает окно с мин. очередью; если все очереди ≥ Q — уходит. Найти обслуженных и ушедших.',
+              code: `
+from collections import deque /// Очередь каждого окна
+
+f = open('26.txt') /// Файл клиентов
+n, k, max_q = map(int, f.readline().split()) /// Клиенты, окна, лимит очереди
+clients = sorted(tuple(map(int, f.readline().split())) for _ in range(n)) /// По приходу t
+
+windows = [deque() for _ in range(k)] /// Времена окончания обслуживания в окнах
+served = left = 0 /// Обслуженные и ушедшие
+
+for t, dur in clients: /// Приход клиента в минуту t
+    for q in windows:
+        while q and q[0] <= t: q.popleft() /// Убираем тех, кто уже обслужился
+    best = min(windows, key=len) /// Окно с мин. очередью (при равенстве — меньший номер)
+    if len(best) < max_q:
+        best.append((max(t, best[-1]) if best else t) + dur) /// Ставим в очередь
+        served += 1 /// Засчитываем клиента
+    else: left += 1 /// Ушёл
+
+print(served, left) /// Ответ
+`,
+              how: [
+                '<code>min(windows, key=len)</code> в Python стабилен — при равной длине очереди выбирает окно с минимальным номером.'
+              ]
+            }
+          ],
+          excel: {
+            intro:
+              'Простые задачи на бюджет, скидки и матрёшку быстро перепроверяются в Excel:',
+            steps: [
+              'Отсортируй цены по возрастанию, выдели сверху вниз и смотри «Сумма / Количество» в строке состояния.',
+              'Для замены последнего товара вычти последний из суммы и найди макс. цену ≤ остатку.'
+            ]
+          },
+          theory: [
+            '<strong>Правило №1 для №26:</strong> всегда открывай <code>26.txt</code> глазами — порядок <code>S N</code> vs <code>N S</code> и наличие заголовков регулярно меняются.'
+          ]
+        },
+        {
+          id: '27',
+          num: '№27',
+          group: 'C часть (24–27)',
+          title: 'Кластеры и O(n)',
+          desc: 'DBSCAN-кластеризация звёзд (главный тип ЕГЭ) + линейные алгоритмы для файла B.',
+          python: [
+            {
+              title: '0. Кластеры звёзд (DBSCAN)',
+              problem:
+                'Координаты звёзд (x y, запятая в дробной части). Точки в одном кластере при dist ≤ 1; кластеры < 10 точек — аномалии. Найти средние центров (медоидов) Px, Py и вывести int(abs(Px)*10000), int(abs(Py)*10000).',
+              code: `
+from math import dist /// Евклидово расстояние (работает для 2D и 3D!)
+
+def read_pts(name): /// Чтение точек с защитой от запятых и заголовка
+    pts = [] /// Список координат
+    for line in open(name): /// По строкам файла
+        p = line.replace(',', '.').split() /// Запятая -> точка
+        if len(p) >= 2: /// Пропуск пустых строк
+            try: pts.append((float(p[0]), float(p[1]))) /// Для 3D: tuple(map(float, p[:3]))
+            except ValueError: pass /// Пропуск строки заголовка
+    return pts /// Массив точек
+
+def make_clusters(pts, r): /// DBSCAN: связываем точки на расстоянии <= r
+    pool, cls = list(pts), [] /// Нераспределённые точки и кластеры
+    while pool: /// Пока есть свободные точки
+        cl = [pool.pop()] /// Зерно нового кластера
+        for p in cl: /// Ищем соседей
+            rest = [] /// Оставшиеся вне радиуса
+            for q in pool:
+                if dist(p, q) <= r: cl.append(q) /// В кластер
+                else: rest.append(q) /// В пул
+            pool = rest /// Обновляем пул
+        cls.append(cl) /// Сохраняем кластер
+    return cls /// Все кластеры
+
+def center(cl): return min(cl, key=lambda p: sum(dist(p, q) for q in cl)) /// Медоид кластера
+
+pts = read_pts('27A.txt') /// Затем запусти на 27B.txt
+cls = [c for c in make_clusters(pts, r=1.0) if len(c) >= 10] /// Подбирай r и отсекай аномалии!
+print('Кластеров:', len(cls), 'размеры:', [len(c) for c in cls]) /// Обязательная проверка глазами!
+
+centers = [center(c) for c in cls] /// Центры кластеров
+px = sum(c[0] for c in centers) / len(centers) /// Среднее X
+py = sum(c[1] for c in centers) / len(centers) /// Среднее Y
+print(int(abs(px) * 10000), int(abs(py) * 10000)) /// Проверь *10000 / *100000 и abs()!
+`,
+              how: [
+                'Обязательно смотри на вывод <code>Кластеров: ... размеры: ...</code> — количество должно совпадать с условием.',
+                'Визуал без matplotlib через встроенный <code>turtle</code>: <code>tracer(0); penup(); [goto(x*20, y*20) or dot(3) for x, y in pts]; update(); done()</code>.'
+              ]
+            },
+            {
+              title: '1. Добавки к кластерам (метрики)',
+              problem:
+                'Антицентр, среднее, манхэттенское расстояние, радиус, плотность и ускорение медоида для > 3000 точек.',
+              code: `
+from math import dist /// Расстояние
+
+def anticenter(cl): return max(cl, key=lambda p: sum(dist(p, q) for q in cl)) /// Макс. сумма расстояний
+def mean_center(cl): return sum(p[0] for p in cl) / len(cl), sum(p[1] for p in cl) / len(cl) /// Среднее координат
+def manh(p, q): return abs(p[0] - q[0]) + abs(p[1] - q[1]) /// Манхэттенское расстояние
+
+rad = max(dist(c, p) for p in cl) /// Радиус кластера от центра c
+dense = max(cl, key=lambda p: sum(dist(p, q) <= R for q in cl)) /// Точка с макс. числом соседей в радиусе R
+
+cand = sorted(cl, key=lambda p: dist(p, mean_center(cl)))[:200] /// Ускорение для > 3000 точек: 200 ближайших к среднему
+fast_c = min(cand, key=lambda p: sum(dist(p, q) for q in cl)) /// Точный медоид среди кандидатов
+`,
+              how: [
+                'Для кластеров на 10 000 точек выбор 200 ближайших к среднему ускоряет поиск медоида в 50 раз.'
+              ]
+            },
+            {
+              title: '2. Подотрезки за O(n)',
+              problem:
+                '2а: сумма кратна k (макс/мин длина, кол-во, макс. сумма). 2б: мин. длина с суммой ≥ S (числа > 0).',
+              code: `
+from collections import Counter /// Счётчик остатков
+
+INF = float('inf') /// Бесконечность
+f = open('27B.txt') /// Файл B
+n, a, k = int(f.readline()), [int(x) for x in f], 7 /// Длина, массив, кратность k
+
+first, last, min_p, cnt_r = {0: -1}, {0: -1}, {0: 0}, Counter({0: 1}) /// Таблицы по остаткам
+p = max_len = total = 0 /// Префикс, макс. длина, кол-во
+min_len, max_sum = INF, -INF /// Мин. длина, макс. сумма
+
+for i, x in enumerate(a): /// Линейный проход O(n)
+    p += x /// Префиксная сумма
+    r = p % k /// Остаток по модулю k
+    if r in first:
+        max_len = max(max_len, i - first[r]) /// Макс. длина
+        min_len = min(min_len, i - last[r]) /// Мин. длина
+        max_sum = max(max_sum, p - min_p[r]) /// Макс. сумма
+    else: first[r] = i /// Первое появление остатка
+    last[r], min_p[r] = i, min(min_p.get(r, INF), p) /// Последний индекс и мин. префикс
+    total, cnt_r[r] = total + cnt_r[r], cnt_r[r] + 1 /// Кол-во подотрезков
+print(max_len, min_len, total, max_sum) /// Все 4 метрики
+
+S, l, sm, best_len = 1000, 0, 0, INF /// 2б: два указателя (только для a[i] > 0!)
+for r, x in enumerate(a): /// Правый указатель
+    sm += x /// Добавляем x
+    while sm >= S: /// Сжимаем окно слева
+        best_len, sm, l = min(best_len, r - l + 1), sm - a[l], l + 1 /// Обновляем минимум и сдвигаем l
+print(best_len) /// Мин. длина
+`,
+              how: [
+                'Сумма подотрезка кратна <code>k</code> тогда и только тогда, когда остатки префиксов <code>p % k</code> совпадают.'
+              ]
+            },
+            {
+              title: '3. Пары на расстоянии ≥ d',
+              problem:
+                'Макс. сумма, макс. произведение (с отрицательными) и макс. сумма, кратная k, на расстоянии ≥ d.',
+              code: `
+INF = float('inf') /// Бесконечность
+a = [int(x) for x in open('27B.txt').read().split()[1:]] /// Массив чисел
+d, k = 5, 7 /// Мин. расстояние и кратность
+
+mx, mn, best_s, best_p = -INF, INF, -INF, -INF /// 3а: макс. сумма и произведение
+for j in range(d, len(a)): /// Буфер задержки d
+    mx, mn = max(mx, a[j - d]), min(mn, a[j - d]) /// Макс. и мин. доступные слева
+    best_s = max(best_s, mx + a[j]) /// Лучшая сумма
+    best_p = max(best_p, mx * a[j], mn * a[j]) /// Минус на минус учтён!
+print(best_s, best_p) /// Ответ
+
+bestrem, res = {}, -INF /// 3б: макс. сумма, кратная k, на расстоянии >= d
+for j in range(d, len(a)): /// Сдвигаем окно задержки
+    v = a[j - d] /// Элемент стал доступен
+    bestrem[v % k] = max(bestrem.get(v % k, -INF), v) /// Макс. для остатка v % k
+    need = (-a[j]) % k /// Парный остаток
+    if need in bestrem: res = max(res, bestrem[need] + a[j]) /// Обновляем максимум
+print(res) /// Ответ
+`,
+              how: [
+                '<code>a[j - d]</code> открывается ровно в момент прихода <code>a[j]</code>.'
+              ]
+            },
+            {
+              title: '4. Пары (i < j): кратность k',
+              problem:
+                'Количество и макс. сумма пар с суммой кратной k; количество пар с произведением кратным k.',
+              code: `
+from collections import Counter /// Счётчики
+from math import gcd /// НОД
+
+INF = float('inf') /// Бесконечность
+a = [int(x) for x in open('27B.txt').read().split()[1:]] /// Массив чисел
+k = 7 /// Кратность
+
+cnt, bestrem, pairs, mxs = Counter(), {}, 0, -INF /// 4а: сумма пары кратна k
+for x in a: /// Проход O(n)
+    need = (-x) % k /// Парный остаток
+    pairs += cnt[need] /// Новые пары
+    if need in bestrem: mxs = max(mxs, x + bestrem[need]) /// Макс. сумма
+    cnt[x % k] += 1 /// Счётчик остатка
+    bestrem[x % k] = max(bestrem.get(x % k, -INF), x) /// Макс. для остатка
+print(pairs, mxs) /// Ответ
+
+cg, res = Counter(), 0 /// 4б: произведение пары кратно k (через НОД)
+for x in a: /// Проход по массиву
+    g = gcd(x, k) /// Общая часть с k
+    for h, c in cg.items():
+        if h * g % k == 0: res += c /// Подходящие пары
+    cg[g] += 1 /// Сохраняем НОД
+print(res) /// Ответ
+`,
+              how: [
+                'Число различных <code>gcd(x, k)</code> равно числу делителей <code>k</code> — работает за <code>O(n)</code>.'
+              ]
+            },
+            {
+              title: '5. Выбор из пар / троек (DP)',
+              problem:
+                'Выбрать по 1 числу из каждой группы (или подмножество) с макс. суммой, кратной k.',
+              code: `
+INF = float('inf') /// Бесконечность
+f = open('27B.txt') /// Файл B
+n, k = int(f.readline()), 7 /// Длина и кратность
+groups = [list(map(int, line.split())) for line in f] /// Для подмножества: [(0, x) for x in a]
+
+dp = {0: 0} /// Остаток -> макс. сумма
+for grp in groups: /// По каждой группе
+    ndp = {} /// Новый слой ДП
+    for r, sm in dp.items(): /// Достижимые остатки
+        for x in grp: ndp[(r + x) % k] = max(ndp.get((r + x) % k, -INF), sm + x) /// Обновляем максимум
+    dp = ndp /// Сдвиг слоя
+
+print(dp[0]) /// Макс. кратная k (для НЕ кратной: max(v for r, v in dp.items() if r != 0))
+`,
+              how: ['Единый шаблон для пар, троек и произвольных подмножеств.']
+            },
+            {
+              title: '6. Кольцевая дорога / мусоровоз',
+              problem:
+                'N пунктов по кругу с грузами a[i]. Выбрать пункт для завода с минимальной стоимостью доставки.',
+              code: `
+from itertools import accumulate /// Префиксные суммы
+
+a = [int(x) for x in open('27B.txt').read().split()[1:]] /// Если контейнеры V: [(x + V - 1) // V for x in a]
+n, h = len(a), len(a) // 2 /// Длина и половина кольца
+p = list(accumulate(a + a, initial=0)) /// Префиксы удвоенного массива
+cost = sum(a[i] * min(i, n - i) for i in range(n)) /// Стоимость для пункта 1
+best_cost, best_pos = cost, 1 /// Лучшие стоимость и пункт
+
+for i in range(n - 1): /// Сдвиг завода по кругу
+    right = p[i + 1 + h] - p[i + 1] /// Приблизились на 1 шаг
+    left = p[i + n + 1] - p[i + 1 + n - h] /// Для прямой: left = p[i + 1]; right = p[n] - p[i + 1]
+    cost += left - right /// Пересчёт за O(1)
+    if cost < best_cost: best_cost, best_pos = cost, i + 2 /// Обновляем ответ (нумерация с 1)
+print(best_pos, best_cost) /// Оптимальный пункт и стоимость
+`,
+              how: [
+                'Удвоение массива <code>a + a</code> избавляет от проверок переходов через конец кольца.'
+              ]
+            }
+          ],
+          theory: [
+            '<strong>Перепроверка 27A:</strong> на маленьком файле A всегда полезно сверить линейный код с простым перебором <code>O(n²)</code>.'
+          ]
+        }
+      ]
+
+      // --- State ---
+      const KEY_DONE = 'ege2027_done_v3'
+      let doneSet = new Set(JSON.parse(localStorage.getItem(KEY_DONE) || '[]'))
+      let hideProblems = localStorage.getItem('ege2027_hideProb') === '1'
+      let activeId = TASKS[0].id
+      let activeTab = 'python'
+      let tocObserver = null
+
+      // --- Elements ---
+      const sidebarEl = document.getElementById('sidebar')
+      const mainEl = document.getElementById('main')
+      const tocEl = document.getElementById('toc')
+      const tooltip = document.getElementById('hoverTooltip')
+      const toastStack = document.getElementById('toastStack')
+      const progressFill = document.getElementById('progressFill')
+      const progressText = document.getElementById('progressText')
+      const cmdModal = document.getElementById('cmdModal')
+      const cmdInput = document.getElementById('cmdInput')
+      const cmdResults = document.getElementById('cmdResults')
+      const cheatDrawer = document.getElementById('cheatDrawer')
+
+      // --- Helpers ---
+      function esc(s) {
+        return s
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+      }
+
+      function showToast(msg) {
+        const el = document.createElement('div')
+        el.className = 'toast'
+        el.innerHTML = `<span class="toast-dot"></span><span>${esc(msg)}</span>`
+        toastStack.appendChild(el)
+        setTimeout(() => {
+          el.style.opacity = '0'
+          el.style.transform = 'translateY(4px)'
+          el.style.transition = 'all 0.14s ease'
+          setTimeout(() => el.remove(), 160)
+        }, 1900)
+      }
+
+      function highlightPy(line) {
+        const re =
+          /('''[\s\S]*?'''|"""[\s\S]*?"""|'[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*"|\b(?:from|import|def|return|for|in|if|elif|else|while|break|continue|and|or|not|try|except|pass|lambda|as|with|True|False|None)\b|\b(?:print|range|len|int|str|float|list|set|dict|tuple|map|sum|min|max|sorted|all|any|abs|open|enumerate|zip|round|bin|oct|hex|ord|chr)\b|\b\d+(?:\.\d+)?\b)/g
+        let out = '',
+          last = 0,
+          m
+        while ((m = re.exec(line)) !== null) {
+          if (m.index > last) out += esc(line.slice(last, m.index))
+          const tok = m[0]
+          let cls = 'tok-num'
+          if (tok[0] === "'" || tok[0] === '"') cls = 'tok-str'
+          else if (
+            /^(from|import|def|return|for|in|if|elif|else|while|break|continue|and|or|not|try|except|pass|lambda|as|with|True|False|None)$/.test(
+              tok
+            )
+          )
+            cls = 'tok-kw'
+          else if (/^[a-z_]/.test(tok)) cls = 'tok-bi'
+          out += `<span class="${cls}">${esc(tok)}</span>`
+          last = re.lastIndex
+        }
+        if (last < line.length) out += esc(line.slice(last))
+        return out || '&nbsp;'
+      }
+
+      function parseCode(raw) {
+        return raw
+          .trim()
+          .split('\n')
+          .map(row => {
+            const idx = row.indexOf(' /// ')
+            return idx === -1
+              ? { code: row.trimEnd(), tip: '' }
+              : {
+                  code: row.slice(0, idx).trimEnd(),
+                  tip: row.slice(idx + 5).trim()
+                }
+          })
+      }
+
+      function positionTooltip(e) {
+        const pad = 14
+        const w = tooltip.offsetWidth || 300
+        const h = tooltip.offsetHeight || 44
+        let x = e.clientX + 14
+        let y = e.clientY - h - 12
+        if (x + w + pad > window.innerWidth) x = window.innerWidth - w - pad
+        if (x < pad) x = pad
+        if (y < pad) y = e.clientY + 18
+        tooltip.style.left = x + 'px'
+        tooltip.style.top = y + 'px'
+      }
+
+      function getMethods(task) {
+        const m = []
+        if (task.python) m.push({ id: 'python', label: 'Python' })
+        if (task.excel) m.push({ id: 'excel', label: 'Excel / Calc' })
+        if (task.hand) m.push({ id: 'hand', label: 'Руками' })
+        return m
+      }
+
+      function updateProgress() {
+        progressFill.style.width =
+          Math.round((doneSet.size / TASKS.length) * 100) + '%'
+        progressText.textContent = `${doneSet.size}/${TASKS.length}`
+      }
+
+      function applyHideProblems() {
+        document.body.classList.toggle('hide-problems', hideProblems)
+      }
+
+      // --- Sidebar ---
+      function renderSidebar() {
+        const groups = []
+        TASKS.forEach(t => {
+          let g = groups.find(x => x.name === t.group)
+          if (!g) {
+            g = { name: t.group, items: [] }
+            groups.push(g)
+          }
+          g.items.push(t)
+        })
+
+        sidebarEl.innerHTML = groups
+          .map(
+            g => `
+        <div class="nav-group">
+          <div class="nav-group-label">${g.name}</div>
+          ${g.items
+            .map(
+              t => `
+            <button class="nav-item ${t.id === activeId ? 'active' : ''} ${doneSet.has(t.id) ? 'done' : ''}" data-id="${t.id}">
+              <span class="nav-num">${t.num}</span>
+              <span class="nav-title">${t.title}</span>
+              <span class="nav-dot"></span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `
+          )
+          .join('')
+
+        sidebarEl.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            navigate(btn.dataset.id)
+            sidebarEl.classList.remove('open')
+          })
+        })
+      }
+
+      // --- Code Block Builder ---
+      function buildPatternSection(block, secId, showHeading) {
+        const sec = document.createElement('section')
+        sec.className = 'pattern-section'
+        sec.id = secId
+
+        if (showHeading) {
+          sec.innerHTML += `<h2 class="section-h2">${esc(block.title)}</h2>`
+        }
+        if (block.problem) {
+          sec.innerHTML += `<div class="problem-box">${block.problem}</div>`
+        }
+
+        const lines = parseCode(block.code)
+        const cleanCode = lines.map(l => l.code).join('\n')
+
+        const card = document.createElement('div')
+        card.className = 'code-card'
+        card.innerHTML = `
+        <div class="code-head">
+          <span class="code-lang">python</span>
+          <button class="copy-btn" type="button">Копировать</button>
+        </div>
+        <div class="code-body"></div>
+        <div class="code-foot">
+          <span class="foot-ln">?</span>
+          <span class="foot-placeholder">Наведи на строку или кликни и листай ↑ ↓</span>
+        </div>
+      `
+
+        const copyBtn = card.querySelector('.copy-btn')
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(cleanCode).then(() => {
+            copyBtn.classList.add('copied')
+            copyBtn.textContent = '✓ Скопировано'
+            showToast('Код скопирован без комментариев')
+            setTimeout(() => {
+              copyBtn.classList.remove('copied')
+              copyBtn.textContent = 'Копировать'
+            }, 1400)
+          })
+        })
+
+        const body = card.querySelector('.code-body')
+        const foot = card.querySelector('.code-foot')
+        const rowEls = []
+
+        lines.forEach((line, i) => {
+          const row = document.createElement('div')
+          row.className = 'code-line' + (line.tip ? ' has-tip' : '')
+          row.tabIndex = 0
+          row.innerHTML = `<span class="ln">${i + 1}</span><span class="lc">${highlightPy(line.code)}</span>`
+
+          const selectRow = () => {
+            rowEls.forEach(el => el.classList.remove('selected'))
+            row.classList.add('selected')
+            foot.innerHTML = line.tip
+              ? `<span class="foot-ln">${i + 1}</span><span class="foot-text">${esc(line.tip)}</span>`
+              : `<span class="foot-ln">${i + 1}</span><span class="foot-placeholder">Пустая строка</span>`
+          }
+
+          row.addEventListener('mouseenter', e => {
+            selectRow()
+            if (line.tip) {
+              tooltip.innerHTML = `<span class="tt-ln">${i + 1}</span>${esc(line.tip)}`
+              tooltip.classList.add('visible')
+              positionTooltip(e)
+            }
+          })
+          row.addEventListener('mousemove', e => {
+            if (line.tip) positionTooltip(e)
+          })
+          row.addEventListener('mouseleave', () =>
+            tooltip.classList.remove('visible')
+          )
+          row.addEventListener('click', selectRow)
+          row.addEventListener('focus', selectRow)
+          row.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown' && i + 1 < rowEls.length) {
+              e.preventDefault()
+              rowEls[i + 1].focus()
+            } else if (e.key === 'ArrowUp' && i > 0) {
+              e.preventDefault()
+              rowEls[i - 1].focus()
+            }
+          })
+
+          rowEls.push(row)
+          body.appendChild(row)
+        })
+
+        sec.appendChild(card)
+
+        if (block.how || block.answer) {
+          const exp = document.createElement('div')
+          exp.className = 'explain-box'
+          exp.innerHTML = `
+          <div class="explain-top">
+            <span class="explain-label">Как работает</span>
+            ${block.answer ? `<button class="spoiler" type="button">Ответ: •••</button>` : ''}
+          </div>
+          ${block.how ? `<ol class="steps">${block.how.map(s => `<li><div>${s}</div></li>`).join('')}</ol>` : ''}
+        `
+          if (block.answer) {
+            const sp = exp.querySelector('.spoiler')
+            sp.addEventListener('click', () => {
+              const on = sp.classList.toggle('open')
+              sp.textContent = on ? `Ответ: ${block.answer}` : 'Ответ: •••'
+            })
+          }
+          sec.appendChild(exp)
+        }
+
+        return sec
+      }
+
+      function buildExcelSection(xl) {
+        const wrap = document.createElement('div')
+        wrap.id = 'sec-excel'
+        if (xl.intro)
+          wrap.innerHTML += `<div class="callout xl">${xl.intro}</div>`
+        if (xl.table) {
+          wrap.innerHTML += `
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${xl.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${xl.table.rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<code class="inline">${c}</code>` : c}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>`
+        }
+        if (xl.steps) {
+          wrap.innerHTML += `
+          <div class="card">
+            <div class="card-title">Пошаговый алгоритм</div>
+            <ol class="steps">${xl.steps.map(s => `<li><div>${s}</div></li>`).join('')}</ol>
+          </div>`
+        }
+        if (xl.formulas) {
+          const fCard = document.createElement('div')
+          fCard.className = 'card'
+          fCard.innerHTML = `<div class="card-title">Формулы (русский Excel / Calc)</div>`
+          xl.formulas.forEach(fm => {
+            const row = document.createElement('div')
+            row.className = 'formula-row'
+            row.innerHTML = `
+            <div class="formula-meta">
+              <div class="formula-label">${fm.label}</div>
+              <div class="formula-code">${esc(fm.code)}</div>
+            </div>
+            <button class="copy-btn" type="button">Копировать</button>
+          `
+            const b = row.querySelector('button')
+            b.addEventListener('click', () => {
+              navigator.clipboard.writeText(fm.code).then(() => {
+                showToast('Формула скопирована')
+                b.textContent = '✓'
+                setTimeout(() => {
+                  b.textContent = 'Копировать'
+                }, 1200)
+              })
+            })
+            fCard.appendChild(row)
+          })
+          wrap.appendChild(fCard)
+        }
+        if (xl.warn)
+          wrap.innerHTML += `<div class="callout warn"><strong>Внимание:</strong> ${xl.warn}</div>`
+        return wrap
+      }
+
+      function buildHandSection(hand) {
+        const wrap = document.createElement('div')
+        wrap.id = 'sec-hand'
+        wrap.innerHTML = `
+        <div class="card">
+          <div class="card-title">Решение руками</div>
+          <ol class="steps">${hand.steps.map(s => `<li><div>${s}</div></li>`).join('')}</ol>
+        </div>
+        ${hand.note ? `<div class="callout info">${hand.note}</div>` : ''}
+      `
+        return wrap
+      }
+
+      // --- Main + Right TOC ---
+      function renderPage(scrollTarget = null) {
+        const idx = TASKS.findIndex(t => t.id === activeId)
+        const task = TASKS[idx] || TASKS[0]
+        const methods = getMethods(task)
+        if (!methods.some(m => m.id === activeTab)) activeTab = methods[0].id
+        const isDone = doneSet.has(task.id)
+
+        document.title = `${task.num} ${task.title} — 100 ЕГЭ 2027`
+        mainEl.innerHTML = ''
+
+        // Header
+        const head = document.createElement('div')
+        head.className = 'task-head'
+        head.innerHTML = `
+        <div class="crumb"><span>ЕГЭ 2027</span><span>/</span><strong>${task.group}</strong></div>
+        <div class="task-head-top">
+          <div>
+            <h1 class="task-h1">${task.num} · ${task.title}</h1>
+            <p class="task-desc">${task.desc}</p>
+          </div>
+          <button class="btn ${isDone ? 'done-active' : ''}" id="doneBtn" type="button">
+            ${isDone ? '✓ Выучено' : 'Отметить выученным'}
+          </button>
+        </div>
+      `
+        head.querySelector('#doneBtn').addEventListener('click', () => {
+          if (doneSet.has(task.id)) {
+            doneSet.delete(task.id)
+            showToast(`${task.num} снято`)
+          } else {
+            doneSet.add(task.id)
+            showToast(`${task.num} отмечено как выучено`)
+          }
+          localStorage.setItem(KEY_DONE, JSON.stringify([...doneSet]))
+          updateProgress()
+          renderSidebar()
+          renderPage()
+        })
+        mainEl.appendChild(head)
+
+        // Method Tabs (only if >1 approach)
+        if (methods.length > 1) {
+          const tabs = document.createElement('div')
+          tabs.className = 'tabs'
+          methods.forEach(m => {
+            const b = document.createElement('button')
+            b.className = 'tab-btn' + (m.id === activeTab ? ' active' : '')
+            b.textContent = m.label
+            b.addEventListener('click', () => {
+              activeTab = m.id
+              renderPage()
+            })
+            tabs.appendChild(b)
+          })
+          mainEl.appendChild(tabs)
+        }
+
+        // Collect TOC entries
+        const tocItems = []
+
+        if (activeTab === 'python' && task.python) {
+          const showHead = task.python.length > 1
+          task.python.forEach((blk, i) => {
+            const secId = `p-${i}`
+            tocItems.push({ id: secId, label: blk.title })
+            mainEl.appendChild(buildPatternSection(blk, secId, showHead))
+          })
+        } else if (activeTab === 'excel' && task.excel) {
+          tocItems.push({ id: 'sec-excel', label: 'Алгоритм и формулы' })
+          mainEl.appendChild(buildExcelSection(task.excel))
+        } else if (activeTab === 'hand' && task.hand) {
+          tocItems.push({ id: 'sec-hand', label: 'Решение руками' })
+          mainEl.appendChild(buildHandSection(task.hand))
+        }
+
+        // Theory & Traps directly on page (never hidden in a tab)
+        if (task.theory && task.theory.length) {
+          const th = document.createElement('section')
+          th.className = 'theory-block'
+          th.id = 'sec-theory'
+          th.innerHTML =
+            `<h2 class="section-h2">Теория и ловушки</h2>` +
+            task.theory.map(t => `<div class="callout">${t}</div>`).join('')
+          mainEl.appendChild(th)
+          tocItems.push({ id: 'sec-theory', label: 'Теория и ловушки' })
+        }
+
+        // Docs Prev/Next Pager
+        const pager = document.createElement('div')
+        pager.className = 'pager'
+        if (idx > 0) {
+          const p = TASKS[idx - 1]
+          const card = document.createElement('button')
+          card.className = 'pager-card'
+          card.innerHTML = `<span class="pager-dir">← Предыдущее</span><span class="pager-title">${p.num} · ${p.title}</span>`
+          card.addEventListener('click', () => navigate(p.id))
+          pager.appendChild(card)
+        } else {
+          pager.appendChild(document.createElement('div'))
+        }
+        if (idx < TASKS.length - 1) {
+          const n = TASKS[idx + 1]
+          const card = document.createElement('button')
+          card.className = 'pager-card next'
+          card.innerHTML = `<span class="pager-dir">Следующее →</span><span class="pager-title">${n.num} · ${n.title}</span>`
+          card.addEventListener('click', () => navigate(n.id))
+          pager.appendChild(card)
+        }
+        mainEl.appendChild(pager)
+
+        // Right TOC
+        renderToc(tocItems)
+
+        if (scrollTarget) {
+          const el = document.getElementById(scrollTarget)
+          if (el)
+            setTimeout(
+              () => el.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+              20
+            )
+        }
+      }
+
+      function renderToc(items) {
+        if (tocObserver) {
+          tocObserver.disconnect()
+          tocObserver = null
+        }
+
+        tocEl.innerHTML = `
+        <div class="toc-title">На странице</div>
+        <div class="toc-list">
+          ${items.map((it, i) => `<a class="toc-link ${i === 0 ? 'active' : ''}" href="#${it.id}" data-target="${it.id}">${esc(it.label)}</a>`).join('')}
+        </div>
+        <div class="toc-actions">
+          <div class="switch-row" id="hideProbRow">
+            <span>Скрыть условия</span>
+            <span class="switch ${hideProblems ? 'on' : ''}" id="hideProbSwitch"></span>
+          </div>
+        </div>
+      `
+
+        tocEl.querySelectorAll('.toc-link').forEach(a => {
+          a.addEventListener('click', e => {
+            e.preventDefault()
+            const target = document.getElementById(a.dataset.target)
+            if (target)
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          })
+        })
+
+        document.getElementById('hideProbRow').addEventListener('click', () => {
+          hideProblems = !hideProblems
+          localStorage.setItem('ege2027_hideProb', hideProblems ? '1' : '0')
+          applyHideProblems()
+          document
+            .getElementById('hideProbSwitch')
+            .classList.toggle('on', hideProblems)
+          showToast(
+            hideProblems ? 'Условия скрыты — только код' : 'Условия показаны'
+          )
+        })
+
+        // Scroll-spy
+        const sections = items
+          .map(it => document.getElementById(it.id))
+          .filter(Boolean)
+        if (sections.length > 1 && 'IntersectionObserver' in window) {
+          tocObserver = new IntersectionObserver(
+            entries => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  tocEl.querySelectorAll('.toc-link').forEach(l => {
+                    l.classList.toggle(
+                      'active',
+                      l.dataset.target === entry.target.id
+                    )
+                  })
+                }
+              })
+            },
+            { rootMargin: '-70px 0px -65% 0px', threshold: 0 }
+          )
+          sections.forEach(s => tocObserver.observe(s))
+        }
+      }
+
+      // --- Routing ---
+      function navigate(id, scrollTarget = null, push = true) {
+        const found = TASKS.find(t => t.id === id)
+        if (!found) return
+        activeId = found.id
+        if (push && location.hash !== '#' + activeId) {
+          history.pushState(null, '', '#' + activeId)
+        }
+        renderSidebar()
+        renderPage(scrollTarget)
+        if (!scrollTarget) window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+
+      window.addEventListener('popstate', () => {
+        const id = location.hash.replace('#', '')
+        if (TASKS.some(t => t.id === id)) navigate(id, null, false)
+      })
+
+      // --- Mobile Menu ---
+      document
+        .getElementById('menuBtn')
+        .addEventListener('click', () => sidebarEl.classList.toggle('open'))
+
+      // --- Cheat Sheet Drawer ---
+      const convVal = document.getElementById('convVal')
+      const convFrom = document.getElementById('convFrom')
+      const convTo = document.getElementById('convTo')
+      const convOut = document.getElementById('convOut')
+
+      function updateConverter() {
+        const from = Math.min(
+          36,
+          Math.max(2, parseInt(convFrom.value, 10) || 10)
+        )
+        const to = Math.min(36, Math.max(2, parseInt(convTo.value, 10) || 2))
+        const raw = convVal.value.trim()
+        if (!raw) {
+          convOut.textContent = '—'
+          return
+        }
+        const n = parseInt(raw, from)
+        convOut.textContent = Number.isNaN(n)
+          ? 'Некорректное число'
+          : `${n.toString(to).toUpperCase()}  (в 10-й: ${n})`
+      }
+      ;[convVal, convFrom, convTo].forEach(el =>
+        el.addEventListener('input', updateConverter)
+      )
+      updateConverter()
+
+      const powGrid = document.getElementById('powGrid')
+      for (let i = 0; i <= 20; i++) {
+        const cell = document.createElement('div')
+        cell.className = 'pow-cell'
+        cell.innerHTML = `<span>2^${i}</span><span>${(2 ** i).toLocaleString('ru-RU')}</span>`
+        powGrid.appendChild(cell)
+      }
+
+      const openCheat = () => cheatDrawer.classList.add('open')
+      const closeCheat = () => cheatDrawer.classList.remove('open')
+      document.getElementById('cheatBtn').addEventListener('click', openCheat)
+      document
+        .getElementById('closeCheat')
+        .addEventListener('click', closeCheat)
+      cheatDrawer.addEventListener('click', e => {
+        if (e.target === cheatDrawer) closeCheat()
+      })
+
+      // --- Command Palette ---
+      let cmdIdx = 0
+      const openCmd = () => {
+        cmdModal.classList.add('open')
+        cmdInput.value = ''
+        renderCmd('')
+        setTimeout(() => cmdInput.focus(), 10)
+      }
+      const closeCmd = () => cmdModal.classList.remove('open')
+
+      function renderCmd(q) {
+        const s = q.trim().toLowerCase()
+        const hits = []
+        TASKS.forEach(t => {
+          const hay = `${t.num} ${t.title} ${t.desc} ${t.group}`.toLowerCase()
+          if (!s || hay.includes(s)) {
+            hits.push({
+              id: t.id,
+              target: null,
+              title: `${t.num} · ${t.title}`,
+              sub: t.desc,
+              tag: t.num
+            })
+          }
+          if (s && t.python && t.python.length > 1) {
+            t.python.forEach((p, idx) => {
+              if (`${p.title} ${p.problem || ''}`.toLowerCase().includes(s)) {
+                hits.push({
+                  id: t.id,
+                  target: `p-${idx}`,
+                  title: `${t.num} · ${p.title}`,
+                  sub: t.title,
+                  tag: 'шаблон'
+                })
+              }
+            })
+          }
+        })
+
+        cmdIdx = 0
+        cmdResults.innerHTML = hits.length
+          ? hits
+              .slice(0, 24)
+              .map(
+                (h, i) => `
+        <button class="cmd-item ${i === 0 ? 'selected' : ''}" data-id="${h.id}" data-target="${h.target || ''}">
+          <div>
+            <strong>${esc(h.title)}</strong>
+            <div class="cmd-sub">${esc(h.sub)}</div>
+          </div>
+          <span class="cmd-tag">${esc(h.tag)}</span>
+        </button>
+      `
+              )
+              .join('')
+          : '<div style="padding:18px;text-align:center;color:var(--subtle);">Ничего не найдено</div>'
+
+        cmdResults.querySelectorAll('.cmd-item').forEach(el => {
+          el.addEventListener('click', () => {
+            activeTab = 'python'
+            navigate(el.dataset.id, el.dataset.target || null)
+            closeCmd()
+          })
+        })
+      }
+
+      document.getElementById('searchBtn').addEventListener('click', openCmd)
+      cmdModal.addEventListener('click', e => {
+        if (e.target === cmdModal) closeCmd()
+      })
+      cmdInput.addEventListener('input', e => renderCmd(e.target.value))
+
+      document.addEventListener('keydown', e => {
+        const inInput = ['INPUT', 'TEXTAREA'].includes(
+          document.activeElement.tagName
+        )
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault()
+          cmdModal.classList.contains('open') ? closeCmd() : openCmd()
+        } else if (e.key === '/' && !inInput) {
+          e.preventDefault()
+          openCmd()
+        } else if (e.key === '?' && !inInput) {
+          e.preventDefault()
+          cheatDrawer.classList.contains('open') ? closeCheat() : openCheat()
+        } else if (e.key === 'Escape') {
+          closeCmd()
+          closeCheat()
+        } else if (cmdModal.classList.contains('open')) {
+          const items = [...cmdResults.querySelectorAll('.cmd-item')]
+          if (!items.length) return
+          if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            cmdIdx = (cmdIdx + 1) % items.length
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            cmdIdx = (cmdIdx - 1 + items.length) % items.length
+          } else if (e.key === 'Enter') {
+            e.preventDefault()
+            items[cmdIdx].click()
+            return
+          } else return
+          items.forEach((el, i) =>
+            el.classList.toggle('selected', i === cmdIdx)
+          )
+          items[cmdIdx].scrollIntoView({ block: 'nearest' })
+        }
+      })
+
+      // --- Init ---
+      const initialHash = location.hash.replace('#', '')
+      if (TASKS.some(t => t.id === initialHash)) activeId = initialHash
+      applyHideProblems()
+      updateProgress()
+      renderSidebar()
+      renderPage()
+    </script>
+  </body>
+</html>
