@@ -7,7 +7,11 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#000000"
     />
     <title>100 — ЕГЭ Информатика 2027</title>
     <link
@@ -32,6 +36,7 @@
         --hand: #fbbf24;
         --warn: #fb7185;
         --radius: 10px;
+        --header-h: 54px;
         --font-sans:
           ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
           'Segoe UI', Roboto, sans-serif;
@@ -47,6 +52,7 @@
       }
       html {
         scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
       }
       html,
       body {
@@ -57,6 +63,15 @@
         font-size: 14px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      body.no-scroll {
+        overflow: hidden;
+      }
+      button,
+      a,
+      summary {
+        -webkit-tap-highlight-color: transparent;
       }
 
       ::-webkit-scrollbar {
@@ -79,13 +94,16 @@
         position: sticky;
         top: 0;
         z-index: 40;
-        height: 54px;
+        height: var(--header-h);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 20px;
+        gap: 10px;
+        padding: 0 max(20px, env(safe-area-inset-right)) 0
+          max(20px, env(safe-area-inset-left));
         background: rgba(0, 0, 0, 0.82);
         backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid var(--border);
       }
 
@@ -95,21 +113,34 @@
         align-items: center;
         gap: 10px;
       }
+      .header-left {
+        min-width: 0;
+      }
+      .header-right {
+        flex-shrink: 0;
+      }
 
       .brand {
         display: flex;
         align-items: center;
         gap: 9px;
+        min-width: 0;
         font-weight: 600;
         font-size: 14px;
         letter-spacing: -0.02em;
         color: var(--text);
         text-decoration: none;
       }
+      .brand-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
       .brand-icon {
         width: 24px;
         height: 24px;
+        flex-shrink: 0;
         border-radius: 6px;
         background: #000;
         border: 1px solid var(--border-strong);
@@ -152,6 +183,12 @@
         background: var(--surface-hover);
         color: var(--text);
       }
+      .s-icon {
+        display: none;
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
 
       .icon-btn {
         display: inline-flex;
@@ -168,6 +205,7 @@
         font-weight: 500;
         cursor: pointer;
         transition: all 0.14s;
+        white-space: nowrap;
       }
       .icon-btn:hover {
         border-color: var(--border-strong);
@@ -197,6 +235,7 @@
         font-family: var(--font-mono);
         font-size: 11.5px;
         color: var(--muted);
+        white-space: nowrap;
       }
       .progress-track {
         width: 44px;
@@ -214,6 +253,24 @@
 
       .menu-btn {
         display: none;
+        flex-shrink: 0;
+      }
+
+      /* Mobile Sidebar Backdrop */
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
       }
 
       /* 3-Column Docs Shell */
@@ -228,10 +285,13 @@
       /* Left Sidebar */
       .sidebar {
         position: sticky;
-        top: 54px;
-        height: calc(100vh - 54px);
+        top: var(--header-h);
+        height: calc(100vh - var(--header-h));
+        height: calc(100dvh - var(--header-h));
         overflow-y: auto;
-        padding: 18px 14px 32px;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px 14px calc(32px + env(safe-area-inset-bottom));
         border-right: 1px solid var(--border);
         background: var(--bg);
       }
@@ -280,6 +340,7 @@
         font-size: 11px;
         min-width: 40px;
         color: var(--subtle);
+        flex-shrink: 0;
       }
       .nav-item.active .nav-num {
         color: var(--text);
@@ -287,6 +348,7 @@
 
       .nav-title {
         flex: 1;
+        min-width: 0;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -306,7 +368,8 @@
 
       /* Main Column */
       .main {
-        padding: 28px 40px 96px;
+        min-width: 0;
+        padding: 28px 40px calc(96px + env(safe-area-inset-bottom));
         max-width: 840px;
         width: 100%;
         margin: 0 auto;
@@ -315,6 +378,7 @@
       .crumb {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 6px;
         font-size: 12px;
         color: var(--subtle);
@@ -336,12 +400,16 @@
         justify-content: space-between;
         gap: 16px;
       }
+      .task-head-top > div {
+        min-width: 0;
+      }
       .task-h1 {
         font-size: 26px;
         font-weight: 600;
         letter-spacing: -0.03em;
         line-height: 1.2;
         margin-bottom: 6px;
+        overflow-wrap: break-word;
       }
       .task-desc {
         color: var(--muted);
@@ -352,6 +420,7 @@
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
         height: 31px;
         padding: 0 11px;
@@ -363,6 +432,7 @@
         font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: all 0.14s;
       }
       .btn:hover {
@@ -383,6 +453,47 @@
         color: var(--xl);
       }
 
+      /* Mobile / Tablet Inline TOC (hidden on desktop) */
+      .mobile-toc {
+        display: none;
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .mobile-toc summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--text);
+        cursor: pointer;
+        user-select: none;
+      }
+      .mobile-toc summary::-webkit-details-marker {
+        display: none;
+      }
+      .mobile-toc-chevron {
+        color: var(--subtle);
+        font-size: 11px;
+        transition: transform 0.15s ease;
+      }
+      .mobile-toc[open] .mobile-toc-chevron {
+        transform: rotate(180deg);
+      }
+      .mobile-toc-body {
+        padding: 4px 14px 14px;
+        border-top: 1px solid var(--border);
+      }
+      .mobile-toc .toc-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+
       /* Method Tabs (only when >1 approach) */
       .tabs {
         display: inline-flex;
@@ -392,6 +503,13 @@
         border: 1px solid var(--border);
         border-radius: 9px;
         margin-bottom: 24px;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
       }
       .tab-btn {
         height: 28px;
@@ -403,6 +521,8 @@
         font-size: 12.5px;
         font-weight: 500;
         cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
         transition: all 0.12s;
       }
       .tab-btn:hover {
@@ -416,7 +536,7 @@
 
       /* Section blocks */
       .pattern-section {
-        scroll-margin-top: 72px;
+        scroll-margin-top: calc(var(--header-h) + 18px);
         margin-bottom: 34px;
       }
 
@@ -436,6 +556,7 @@
         background: #060608;
         color: #d4d4d8;
         font-size: 13.5px;
+        overflow-wrap: break-word;
       }
       body.hide-problems .problem-box {
         display: none;
@@ -448,6 +569,7 @@
         background: var(--surface);
         overflow: hidden;
         margin-bottom: 12px;
+        max-width: 100%;
       }
       .code-head {
         display: flex;
@@ -484,6 +606,8 @@
         font-size: 11.5px;
         font-weight: 500;
         cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
         transition: all 0.12s;
       }
       .copy-btn:hover {
@@ -499,6 +623,8 @@
       .code-body {
         padding: 10px 0;
         overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
         font-family: var(--font-mono);
         font-size: 13px;
         line-height: 1.62;
@@ -558,10 +684,10 @@
 
       .code-foot {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 10px;
         min-height: 36px;
-        padding: 7px 14px;
+        padding: 8px 14px;
         border-top: 1px solid var(--border);
         background: var(--surface);
         font-size: 12.5px;
@@ -570,6 +696,7 @@
         font-family: var(--font-mono);
         font-size: 11px;
         padding: 1px 6px;
+        margin-top: 1px;
         border-radius: 5px;
         background: var(--surface-hover);
         border: 1px solid var(--border);
@@ -578,9 +705,12 @@
       }
       .foot-text {
         color: #d4d4d8;
+        min-width: 0;
+        overflow-wrap: break-word;
       }
       .foot-placeholder {
         color: var(--subtle);
+        min-width: 0;
       }
 
       /* Explanation */
@@ -589,11 +719,13 @@
         border-radius: var(--radius);
         border: 1px solid var(--border);
         background: var(--surface);
+        overflow-wrap: break-word;
       }
       .explain-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 8px;
       }
@@ -615,6 +747,7 @@
         font-family: var(--font-mono);
         font-size: 11.5px;
         cursor: pointer;
+        max-width: 100%;
       }
       .spoiler:hover {
         border-color: var(--border-strong);
@@ -640,6 +773,10 @@
         font-size: 13px;
         color: #d4d4d8;
       }
+      .steps li > div {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
       .steps li::before {
         content: counter(s);
         width: 18px;
@@ -663,6 +800,7 @@
         background: var(--surface);
         padding: 15px 17px;
         margin-bottom: 14px;
+        overflow-wrap: break-word;
       }
       .card-title {
         font-size: 14px;
@@ -679,6 +817,7 @@
         margin-bottom: 10px;
         font-size: 13px;
         color: #d4d4d8;
+        overflow-wrap: break-word;
       }
       .callout.warn {
         border-left-color: var(--warn);
@@ -698,6 +837,8 @@
 
       .table-wrap {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
         border: 1px solid var(--border);
         border-radius: 8px;
         margin-bottom: 14px;
@@ -753,7 +894,7 @@
         margin-top: 32px;
         padding-top: 22px;
         border-top: 1px solid var(--border);
-        scroll-margin-top: 72px;
+        scroll-margin-top: calc(var(--header-h) + 18px);
       }
 
       code.inline {
@@ -764,6 +905,7 @@
         background: #18181b;
         border: 1px solid var(--border);
         color: #e4e4e7;
+        word-break: break-word;
       }
 
       /* Prev / Next Docs Footer */
@@ -779,6 +921,7 @@
         display: flex;
         flex-direction: column;
         gap: 3px;
+        min-width: 0;
         padding: 12px 14px;
         border-radius: var(--radius);
         border: 1px solid var(--border);
@@ -802,14 +945,17 @@
         font-size: 13px;
         font-weight: 500;
         color: var(--text);
+        overflow-wrap: break-word;
       }
 
       /* Right TOC ("На странице") */
       .toc {
         position: sticky;
-        top: 54px;
-        height: calc(100vh - 54px);
+        top: var(--header-h);
+        height: calc(100vh - var(--header-h));
+        height: calc(100dvh - var(--header-h));
         overflow-y: auto;
+        overscroll-behavior: contain;
         padding: 24px 16px 32px 12px;
       }
       .toc-title {
@@ -854,6 +1000,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
         font-size: 12px;
         color: var(--muted);
         cursor: pointer;
@@ -862,6 +1009,7 @@
       .switch {
         width: 32px;
         height: 18px;
+        flex-shrink: 0;
         border-radius: 99px;
         background: #27272a;
         position: relative;
@@ -890,11 +1038,12 @@
       .hover-tooltip {
         position: fixed;
         z-index: 90;
-        max-width: 380px;
+        max-width: min(380px, calc(100vw - 28px));
         padding: 7px 11px;
         border-radius: 8px;
         background: rgba(9, 9, 11, 0.96);
         backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border: 1px solid var(--border-strong);
         color: var(--text);
         font-size: 12px;
@@ -925,10 +1074,11 @@
         z-index: 100;
         background: rgba(0, 0, 0, 0.78);
         backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         display: none;
         align-items: flex-start;
         justify-content: center;
-        padding-top: 13vh;
+        padding: 13vh 16px max(16px, env(safe-area-inset-bottom));
       }
       .modal-backdrop.open {
         display: flex;
@@ -936,7 +1086,9 @@
       .cmd-box {
         width: 100%;
         max-width: 540px;
-        margin: 0 16px;
+        max-height: calc(100dvh - 15vh);
+        display: flex;
+        flex-direction: column;
         background: var(--surface);
         border: 1px solid var(--border-strong);
         border-radius: 12px;
@@ -952,10 +1104,13 @@
         color: var(--text);
         font-size: 14px;
         outline: none;
+        flex-shrink: 0;
       }
       .cmd-results {
         max-height: 360px;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         padding: 6px;
       }
       .cmd-item {
@@ -973,6 +1128,9 @@
         text-align: left;
         cursor: pointer;
       }
+      .cmd-item > div {
+        min-width: 0;
+      }
       .cmd-item:hover,
       .cmd-item.selected {
         background: var(--surface-hover);
@@ -980,6 +1138,7 @@
       .cmd-sub {
         font-size: 11.5px;
         color: var(--muted);
+        overflow-wrap: break-word;
       }
       .cmd-tag {
         font-family: var(--font-mono);
@@ -998,6 +1157,7 @@
         z-index: 95;
         background: rgba(0, 0, 0, 0.72);
         backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
         display: none;
         justify-content: flex-end;
       }
@@ -1008,15 +1168,21 @@
         width: 100%;
         max-width: 400px;
         height: 100%;
+        height: 100dvh;
         background: var(--surface);
         border-left: 1px solid var(--border);
         overflow-y: auto;
-        padding: 18px 20px 32px;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: max(18px, env(safe-area-inset-top))
+          max(20px, env(safe-area-inset-right))
+          calc(32px + env(safe-area-inset-bottom)) 20px;
       }
       .drawer-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         padding-bottom: 14px;
         margin-bottom: 16px;
         border-bottom: 1px solid var(--border);
@@ -1038,6 +1204,7 @@
         font-size: 13px;
         outline: none;
         width: 100%;
+        min-width: 0;
       }
       .input:focus {
         border-color: var(--border-strong);
@@ -1066,6 +1233,8 @@
         background: #020203;
         display: flex;
         justify-content: space-between;
+        gap: 4px;
+        min-width: 0;
       }
       .pow-cell span:first-child {
         color: var(--subtle);
@@ -1074,13 +1243,14 @@
       /* Toast */
       .toast-stack {
         position: fixed;
-        right: 18px;
-        bottom: 18px;
+        right: max(18px, env(safe-area-inset-right));
+        bottom: calc(18px + env(safe-area-inset-bottom));
         z-index: 120;
         display: flex;
         flex-direction: column;
         gap: 8px;
         pointer-events: none;
+        max-width: calc(100vw - 24px);
       }
       .toast {
         display: flex;
@@ -1098,6 +1268,7 @@
       .toast-dot {
         width: 6px;
         height: 6px;
+        flex-shrink: 0;
         border-radius: 50%;
         background: var(--xl);
       }
@@ -1112,6 +1283,41 @@
         }
       }
 
+      /* Touch / Coarse pointer optimizations (tablets, iPads, phones) */
+      @media (hover: none), (pointer: coarse) {
+        .hover-tooltip {
+          display: none !important;
+        }
+        .nav-item {
+          min-height: 38px;
+          padding: 8px 10px;
+        }
+        .tab-btn {
+          min-height: 34px;
+        }
+        .btn,
+        .icon-btn,
+        .search-btn,
+        .progress-pill {
+          min-height: 36px;
+        }
+        .copy-btn {
+          min-height: 30px;
+          padding: 0 11px;
+        }
+        .spoiler {
+          min-height: 28px;
+          padding: 0 10px;
+        }
+        .cmd-item {
+          min-height: 44px;
+        }
+        .toc-link {
+          padding: 7px 0 7px 12px;
+        }
+      }
+
+      /* Tablet & Small Laptop */
       @media (max-width: 1140px) {
         .shell {
           grid-template-columns: 240px minmax(0, 1fr);
@@ -1119,23 +1325,33 @@
         .toc {
           display: none;
         }
+        .mobile-toc {
+          display: block;
+        }
         .main {
-          padding: 24px 28px 80px;
+          padding: 24px 28px calc(80px + env(safe-area-inset-bottom));
         }
       }
+
+      /* Small Tablet & Large Phone */
       @media (max-width: 820px) {
         .shell {
           grid-template-columns: 1fr;
+        }
+        .header {
+          padding: 0 max(14px, env(safe-area-inset-right)) 0
+            max(14px, env(safe-area-inset-left));
         }
         .menu-btn {
           display: inline-flex;
         }
         .sidebar {
           position: fixed;
-          top: 54px;
+          top: var(--header-h);
           left: 0;
-          width: 272px;
+          width: min(280px, 84vw);
           z-index: 50;
+          padding-left: max(14px, env(safe-area-inset-left));
           transform: translateX(-100%);
           transition: transform 0.2s ease;
           box-shadow: 16px 0 40px rgba(0, 0, 0, 0.9);
@@ -1144,21 +1360,204 @@
           transform: translateX(0);
         }
         .main {
-          padding: 20px 16px 72px;
+          padding: 20px 16px calc(72px + env(safe-area-inset-bottom));
         }
-        .search-btn span.s-label,
+        .search-btn .s-label,
+        .search-btn .kbd,
+        #cheatBtn .kbd,
         .progress-track {
           display: none;
         }
         .search-btn {
           gap: 0;
           padding: 0 9px;
+          justify-content: center;
+        }
+        .s-icon {
+          display: block;
         }
         .hover-tooltip {
           display: none !important;
         }
         .pager {
           grid-template-columns: 1fr;
+        }
+        .pager-spacer {
+          display: none;
+        }
+      }
+
+      /* Phones */
+      @media (max-width: 560px) {
+        .header {
+          padding: 0 max(10px, env(safe-area-inset-right)) 0
+            max(10px, env(safe-area-inset-left));
+          gap: 8px;
+        }
+        .header-left,
+        .header-right {
+          gap: 6px;
+        }
+        .brand {
+          gap: 7px;
+          font-size: 13px;
+        }
+        .main {
+          padding: 16px 12px calc(68px + env(safe-area-inset-bottom));
+        }
+        .task-head {
+          padding-bottom: 16px;
+          margin-bottom: 18px;
+        }
+        .task-head-top {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .task-h1 {
+          font-size: 22px;
+        }
+        .task-desc {
+          font-size: 13.5px;
+        }
+        .code-body {
+          font-size: 12px;
+        }
+        .code-line {
+          padding: 2px 10px;
+        }
+        .ln {
+          width: 24px;
+          padding-right: 10px;
+        }
+        .code-foot {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+        .card {
+          padding: 13px 14px;
+        }
+        .formula-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .formula-row .copy-btn {
+          align-self: flex-start;
+        }
+        .modal-backdrop {
+          padding: max(12px, env(safe-area-inset-top)) 10px
+            max(12px, env(safe-area-inset-bottom));
+        }
+        .cmd-box {
+          max-height: calc(100dvh - 24px);
+        }
+        .cmd-input {
+          font-size: 16px;
+          padding: 12px 14px;
+        }
+        .cmd-results {
+          max-height: min(360px, 55dvh);
+          flex: 1;
+        }
+        .input {
+          font-size: 16px;
+          height: 38px;
+        }
+        .drawer {
+          max-width: 100%;
+          border-left: none;
+          padding: max(16px, env(safe-area-inset-top))
+            max(16px, env(safe-area-inset-right))
+            calc(32px + env(safe-area-inset-bottom))
+            max(16px, env(safe-area-inset-left));
+        }
+        .toast-stack {
+          left: 12px;
+          right: 12px;
+          bottom: calc(12px + env(safe-area-inset-bottom));
+          align-items: center;
+        }
+      }
+
+      /* Compact Phones (320px - 390px) */
+      @media (max-width: 390px) {
+        .icon-btn {
+          padding: 0 8px;
+          font-size: 12px;
+        }
+        .progress-pill {
+          padding: 0 7px;
+          font-size: 11px;
+        }
+        .conv-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        #convVal {
+          grid-column: 1 / -1;
+        }
+        .pow-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Short Landscape Viewports (mobile landscape) */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .modal-backdrop {
+          padding-top: max(8px, env(safe-area-inset-top));
+        }
+        .cmd-box {
+          max-height: calc(100dvh - 16px);
+        }
+        .cmd-results {
+          max-height: 60dvh;
+        }
+      }
+
+      /* Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Print */
+      @media print {
+        .header,
+        .sidebar,
+        .sidebar-backdrop,
+        .toc,
+        .mobile-toc,
+        .pager,
+        .copy-btn,
+        #doneBtn,
+        .tabs,
+        .hover-tooltip,
+        .toast-stack,
+        .modal-backdrop,
+        .drawer-backdrop {
+          display: none !important;
+        }
+        .shell {
+          display: block;
+        }
+        .main {
+          max-width: 100%;
+          padding: 0;
+        }
+        .code-card,
+        .card,
+        .callout,
+        .explain-box,
+        .problem-box {
+          break-inside: avoid;
         }
       }
     </style>
@@ -1170,6 +1569,8 @@
           class="icon-btn menu-btn"
           id="menuBtn"
           aria-label="Меню"
+          aria-expanded="false"
+          aria-controls="sidebar"
         >
           ☰
         </button>
@@ -1178,7 +1579,7 @@
           href="#1"
         >
           <span class="brand-icon">100</span>
-          <span>ЕГЭ Информатика 2027</span>
+          <span class="brand-text">ЕГЭ Информатика 2027</span>
         </a>
       </div>
 
@@ -1186,7 +1587,30 @@
         <button
           class="search-btn"
           id="searchBtn"
+          aria-label="Поиск задания или шаблона"
         >
+          <svg
+            class="s-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="7"
+            ></circle>
+            <line
+              x1="21"
+              y1="21"
+              x2="16.65"
+              y2="16.65"
+            ></line>
+          </svg>
           <span class="s-label">Поиск задания или шаблона...</span>
           <span class="kbd">Ctrl K</span>
         </button>
@@ -1212,6 +1636,11 @@
         </div>
       </div>
     </header>
+
+    <div
+      class="sidebar-backdrop"
+      id="sidebarBackdrop"
+    ></div>
 
     <div class="shell">
       <aside
@@ -1267,13 +1696,14 @@
           <button
             class="icon-btn"
             id="closeCheat"
+            aria-label="Закрыть шпаргалку"
           >
             Esc
           </button>
         </div>
 
         <div class="card">
-          <div class="card-title">Конвертер СС (2–36)</div>
+          <div class="card-title">Конвертер СС (2-36)</div>
           <div class="conv-grid">
             <input
               class="input"
@@ -1363,7 +1793,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title">Степени двойки (2⁰ – 2²⁰)</div>
+          <div class="card-title">Степени двойки (2⁰ - 2²⁰)</div>
           <div
             class="pow-grid"
             id="powGrid"
@@ -1390,14 +1820,14 @@
         {
           id: '1',
           num: '№1',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Графы',
           desc: 'Сопоставление весовой матрицы дорог и буквенной схемы графа.',
           python: [
             {
               title: 'Перебор вершин графа',
               problem:
-                'На схеме дорог граф с вершинами A–H и таблица протяжённостей пунктов 1–8 нарисованы независимо. Определите сумму протяжённостей дорог G–C и B–D.',
+                'На схеме дорог граф с вершинами A-H и таблица протяжённостей пунктов 1-8 нарисованы независимо. Определите сумму протяжённостей дорог G-C и B-D.',
               code: `
 from itertools import permutations /// Импортируем перестановки букв вершин
 
@@ -1433,7 +1863,7 @@ for var in permutations(al): /// Перебираем все соответст�
         {
           id: '2',
           num: '№2',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Таблицы истинности',
           desc: 'Восстановление порядка столбцов переменных по фрагменту таблицы функции F.',
           python: [
@@ -1479,7 +1909,7 @@ print(*sorted(ans), sep='\\n') /// Выводим ответы
         {
           id: '3',
           num: '№3',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Базы данных',
           desc: 'Связывание листов «Движение товаров», «Магазин» и «Товар» через ВПР и фильтры.',
           excel: {
@@ -1514,7 +1944,7 @@ print(*sorted(ans), sep='\\n') /// Выводим ответы
         {
           id: '4',
           num: '№4',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Условие Фано',
           desc: 'Построение минимального префиксного двоичного дерева.',
           hand: {
@@ -1534,7 +1964,7 @@ print(*sorted(ans), sep='\\n') /// Выводим ответы
         {
           id: '5',
           num: '№5',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Алгоритмы',
           desc: 'Преобразование числа N в R в двоичной, троичной и др. системах счисления.',
           python: [
@@ -1574,7 +2004,7 @@ print(min(x[0] for x in ans)) /// Минимальное N (или min(x[1]...) 
         {
           id: '6',
           num: '№6',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Черепаха',
           desc: 'Подсчёт целочисленных точек внутри фигуры или объединения фигур.',
           python: [
@@ -1608,7 +2038,7 @@ update() /// Показываем готовый кадр
 done() /// Удерживаем окно
 `,
               how: [
-                'Короткие функции <code>f/b/r/l</code> позволяют переписать команды задачи в 2–3 строки.',
+                'Короткие функции <code>f/b/r/l</code> позволяют переписать команды задачи в 2-3 строки.',
                 'Для больших прямоугольников проще снять координаты углов и посчитать точки формулой.'
               ]
             }
@@ -1626,7 +2056,7 @@ done() /// Удерживаем окно
         {
           id: '7',
           num: '№7',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Изображения и звук',
           desc: 'Объём растровых изображений, аудиофайлов и скорость передачи.',
           python: [
@@ -1662,7 +2092,7 @@ print('Глубина:', i, 'Цветов:', 2 ** i) /// Итог
         {
           id: '8',
           num: '№8',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Комбинаторика',
           desc: 'Слова в алфавитных списках и подсчёт чисел с ограничениями.',
           python: [
@@ -1721,7 +2151,7 @@ print(k) /// Ответ
         {
           id: '9',
           num: '№9',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Таблицы',
           desc: 'Анализ строк числовой таблицы на уникальность, повторы и средние.',
           python: [
@@ -1811,7 +2241,7 @@ print(k) /// Ответ
         {
           id: '10',
           num: '№10',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Поиск в файле',
           desc: 'Подсчёт вхождений слова в текстовом редакторе (Word / Writer).',
           hand: {
@@ -1847,7 +2277,7 @@ print(len(words)) /// Точное количество вхождений
         {
           id: '11',
           num: '№11',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Серийники',
           desc: 'Память под идентификаторы с побайтовым округлением вверх.',
           python: [
@@ -1881,7 +2311,7 @@ print('Байт/шт:', bytes_id + extra, 'КБ:', (bytes_id + extra) * count / 
         {
           id: '12',
           num: '№12',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'Машина Тьюринга',
           desc: 'Симулятор бесконечной ленты и анализ таблицы переходов МТ.',
           python: [
@@ -1923,7 +2353,7 @@ print(res, 'единиц:', res.count('1')) /// Итог
           ],
           hand: {
             steps: [
-              'Если строка из 1000 символов — прогони симулятор на строках длины 5–10 и выведи формулу закономерности.',
+              'Если строка из 1000 символов — прогони симулятор на строках длины 5-10 и выведи формулу закономерности.',
               'Частые операции МТ: инверсия битов, <code>+1 / −1</code> в двоичной СС, обнуление до первого <code>0</code> или <code>1</code>.'
             ]
           },
@@ -1934,7 +2364,7 @@ print(res, 'единиц:', res.count('1')) /// Итог
         {
           id: '13',
           num: '№13',
-          group: 'База и модели (1–13)',
+          group: 'База и модели (1-13)',
           title: 'IP-адреса',
           desc: 'Адрес сети, подбор масок и перебор узлов через ipaddress.',
           python: [
@@ -2019,7 +2449,7 @@ print(n) /// Ответ
         {
           id: '14',
           num: '№14',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Системы счисления',
           desc: 'Степенные выражения и неизвестные цифры в позиционных СС.',
           python: [
@@ -2088,7 +2518,7 @@ def to_base(n, b): /// Перевод n >= 0 в строку в СС b
         {
           id: '15',
           num: '№15',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Логика',
           desc: 'Делимость, две переменные (x, y), отрезки A = [l, r] и побитовое И (&).',
           python: [
@@ -2181,7 +2611,7 @@ for A in range(1000): /// Снизу вверх для наименьшего A
         {
           id: '16',
           num: '№16',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Рекурсия',
           desc: 'Рекуррентные функции при больших n через lru_cache и прогрев.',
           python: [
@@ -2213,7 +2643,7 @@ print((F(3038) + 5 * F(3037)) // F(3036)) /// Целочисленное дел�
           ],
           hand: {
             steps: [
-              'Если n ≥ 10⁶ — раскрой 2–3 шага на бумаге: дроби вроде <code>F(3038) / F(3036)</code> сокращаются до пары множителей.'
+              'Если n ≥ 10⁶ — раскрой 2-3 шага на бумаге: дроби вроде <code>F(3038) / F(3036)</code> сокращаются до пары множителей.'
             ]
           },
           theory: [
@@ -2223,7 +2653,7 @@ print((F(3038) + 5 * F(3037)) // F(3036)) /// Целочисленное дел�
         {
           id: '17',
           num: '№17',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Ряд чисел',
           desc: 'Анализ пар и троек соседних элементов последовательности из файла.',
           python: [
@@ -2255,7 +2685,7 @@ print(len(ans), max(ans)) /// Количество и макс. сумма
         {
           id: '18',
           num: '№18',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Робот',
           desc: 'Динамическое программирование на сетке в Excel / Calc с учётом стен.',
           excel: {
@@ -2285,10 +2715,10 @@ print(len(ans), max(ans)) /// Количество и макс. сумма
         },
         {
           id: '19-21',
-          num: '№19–21',
-          group: 'Программирование (14–23)',
+          num: '№19-21',
+          group: 'Программирование (14-23)',
           title: 'Камни',
-          desc: 'Теория игр: выигрышные стратегии Пети и Вани за 1–2 хода.',
+          desc: 'Теория игр: выигрышные стратегии Пети и Вани за 1-2 хода.',
           python: [
             {
               title: 'Две кучи (уменьшение)',
@@ -2312,7 +2742,7 @@ print('21:', [s for s in range(11, 34) if not f(23, s, 2) and f(23, s, 4)]) /// 
 `,
               how: [
                 'Для <strong>1 кучи</strong> просто убери <code>k1</code> и оставь <code>f(s, m)</code>.',
-                'Для «после <em>неудачного</em> хода Пети» в №19 поменяй <code>else all(h)</code> на <code>else any(h)</code>, а для №20–21 верни обратно!'
+                'Для «после <em>неудачного</em> хода Пети» в №19 поменяй <code>else all(h)</code> на <code>else any(h)</code>, а для №20-21 верни обратно!'
               ]
             }
           ],
@@ -2337,7 +2767,7 @@ print('21:', [s for s in range(11, 34) if not f(23, s, 2) and f(23, s, 4)]) /// 
         {
           id: '22',
           num: '№22',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Процессы',
           desc: 'Параллельное выполнение зависимых процессов в Excel / Calc и Python.',
           excel: {
@@ -2348,7 +2778,7 @@ print('21:', [s for s in range(11, 34) if not f(23, s, 2) and f(23, s, 4)]) /// 
               rows: [
                 ['A', 'ID процесса'],
                 ['B', 'Время (длительность)'],
-                ['C–E', 'Зависимости (до трёх; при 4+ столбцы сдвигаются)'],
+                ['C-E', 'Зависимости (до трёх; при 4+ столбцы сдвигаются)'],
                 ['F', 'Конец процесса'],
                 ['G', 'Начало процесса'],
                 ['H', 'Флаг условия (1 или 0)']
@@ -2433,7 +2863,7 @@ print('Все процессы:', max(finish(pid) for pid in tasks)) /// Общ�
         {
           id: '23',
           num: '№23',
-          group: 'Программирование (14–23)',
+          group: 'Программирование (14-23)',
           title: 'Исполнители',
           desc: 'Количество программ (траекторий) с обязательными и запрещёнными числами.',
           python: [
@@ -2463,7 +2893,7 @@ print(f(86, 47) * f(47, 15)) /// Обязательная точка 47: пер�
         {
           id: '24',
           num: '№24',
-          group: 'C часть (24–27)',
+          group: 'C часть (24-27)',
           title: 'Строки',
           desc: 'Самая длинная подстрока: два указателя, split и регулярные выражения.',
           python: [
@@ -2524,7 +2954,7 @@ print(max(len(m) for m in re.findall(pattern, s))) /// Длина самого �
         {
           id: '25',
           num: '№25',
-          group: 'C часть (24–27)',
+          group: 'C часть (24-27)',
           title: 'Маски и делители',
           desc: 'Факторизация, делители до √n и фильтрация по маскам fnmatch.',
           python: [
@@ -2576,7 +3006,7 @@ for x in range(0, 10**10, 7546): /// Идём сразу с шагом дели�
         {
           id: '26',
           num: '№26',
-          group: 'C часть (24–27)',
+          group: 'C часть (24-27)',
           title: 'Жадные алгоритмы',
           desc: '12 основных типов ЕГЭ: камеры, бюджет, матрёшка, пары, интервалы, серверы, конвейер, зал, серии, рейтинг, банкомат, окна.',
           python: [
@@ -2645,7 +3075,7 @@ print(ceil(shop), ceil(buyer)) /// Проверь округление (ceil / i
               ]
             },
             {
-              title: '2–3. Матрёшка и пары (2 указателя)',
+              title: '2-3. Матрёшка и пары (2 указателя)',
               problem:
                 'Коробки с разницей ≥ d; по 2 предмета в контейнер ≤ S; макс. непересекающихся пар с разницей ≤ d.',
               code: `
@@ -2804,7 +3234,7 @@ print(best_row, best_col) /// Ответ
               ]
             },
             {
-              title: '8–9. Серии задач и set / bisect',
+              title: '8-9. Серии задач и set / bisect',
               problem:
                 'Найти ID с самой длинной серией подряд идущих номеров задач (при равенстве — меньший ID). Быстрый поиск пар и отрезков.',
               code: `
@@ -2922,7 +3352,7 @@ print(served, left) /// Ответ
         {
           id: '27',
           num: '№27',
-          group: 'C часть (24–27)',
+          group: 'C часть (24-27)',
           title: 'Кластеры и O(n)',
           desc: 'DBSCAN-кластеризация звёзд (главный тип ЕГЭ) + линейные алгоритмы для файла B.',
           python: [
@@ -3153,6 +3583,8 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
 
       // --- Elements ---
       const sidebarEl = document.getElementById('sidebar')
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop')
+      const menuBtn = document.getElementById('menuBtn')
       const mainEl = document.getElementById('main')
       const tocEl = document.getElementById('toc')
       const tooltip = document.getElementById('hoverTooltip')
@@ -3170,6 +3602,62 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
+      }
+
+      function isFinePointer() {
+        return window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard
+            .writeText(text)
+            .catch(() => fallbackCopy(text))
+        }
+        return fallbackCopy(text)
+      }
+
+      function fallbackCopy(text) {
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea')
+          ta.value = text
+          ta.setAttribute('readonly', '')
+          ta.style.position = 'fixed'
+          ta.style.opacity = '0'
+          ta.style.pointerEvents = 'none'
+          document.body.appendChild(ta)
+          ta.select()
+          try {
+            document.execCommand('copy')
+            resolve()
+          } catch (err) {
+            reject(err)
+          } finally {
+            ta.remove()
+          }
+        })
+      }
+
+      function syncBodyScroll() {
+        const locked =
+          sidebarEl.classList.contains('open') ||
+          cmdModal.classList.contains('open') ||
+          cheatDrawer.classList.contains('open')
+        document.body.classList.toggle('no-scroll', locked)
+      }
+
+      function openSidebar() {
+        sidebarEl.classList.add('open')
+        sidebarBackdrop.classList.add('open')
+        menuBtn.setAttribute('aria-expanded', 'true')
+        syncBodyScroll()
+      }
+
+      function closeSidebar() {
+        sidebarEl.classList.remove('open')
+        sidebarBackdrop.classList.remove('open')
+        menuBtn.setAttribute('aria-expanded', 'false')
+        syncBodyScroll()
       }
 
       function showToast(msg) {
@@ -3254,6 +3742,18 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
 
       function applyHideProblems() {
         document.body.classList.toggle('hide-problems', hideProblems)
+        document.querySelectorAll('.js-hide-prob-switch').forEach(sw => {
+          sw.classList.toggle('on', hideProblems)
+        })
+      }
+
+      function toggleHideProblems() {
+        hideProblems = !hideProblems
+        localStorage.setItem('ege2027_hideProb', hideProblems ? '1' : '0')
+        applyHideProblems()
+        showToast(
+          hideProblems ? 'Условия скрыты — только код' : 'Условия показаны'
+        )
       }
 
       // --- Sidebar ---
@@ -3292,7 +3792,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         sidebarEl.querySelectorAll('.nav-item').forEach(btn => {
           btn.addEventListener('click', () => {
             navigate(btn.dataset.id)
-            sidebarEl.classList.remove('open')
+            closeSidebar()
           })
         })
       }
@@ -3312,6 +3812,9 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
 
         const lines = parseCode(block.code)
         const cleanCode = lines.map(l => l.code).join('\n')
+        const hintText = isFinePointer()
+          ? 'Наведи на строку или кликни и листай ↑ ↓'
+          : 'Нажми на строку кода, чтобы увидеть пояснение'
 
         const card = document.createElement('div')
         card.className = 'code-card'
@@ -3323,13 +3826,13 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         <div class="code-body"></div>
         <div class="code-foot">
           <span class="foot-ln">?</span>
-          <span class="foot-placeholder">Наведи на строку или кликни и листай ↑ ↓</span>
+          <span class="foot-placeholder">${hintText}</span>
         </div>
       `
 
         const copyBtn = card.querySelector('.copy-btn')
         copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText(cleanCode).then(() => {
+          copyText(cleanCode).then(() => {
             copyBtn.classList.add('copied')
             copyBtn.textContent = '✓ Скопировано'
             showToast('Код скопирован без комментариев')
@@ -3359,6 +3862,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           }
 
           row.addEventListener('mouseenter', e => {
+            if (!isFinePointer()) return
             selectRow()
             if (line.tip) {
               tooltip.innerHTML = `<span class="tt-ln">${i + 1}</span>${esc(line.tip)}`
@@ -3367,7 +3871,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
             }
           })
           row.addEventListener('mousemove', e => {
-            if (line.tip) positionTooltip(e)
+            if (line.tip && isFinePointer()) positionTooltip(e)
           })
           row.addEventListener('mouseleave', () =>
             tooltip.classList.remove('visible')
@@ -3416,6 +3920,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
       function buildExcelSection(xl) {
         const wrap = document.createElement('div')
         wrap.id = 'sec-excel'
+        wrap.style.scrollMarginTop = 'calc(var(--header-h) + 18px)'
         if (xl.intro)
           wrap.innerHTML += `<div class="callout xl">${xl.intro}</div>`
         if (xl.table) {
@@ -3450,7 +3955,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           `
             const b = row.querySelector('button')
             b.addEventListener('click', () => {
-              navigator.clipboard.writeText(fm.code).then(() => {
+              copyText(fm.code).then(() => {
                 showToast('Формула скопирована')
                 b.textContent = '✓'
                 setTimeout(() => {
@@ -3470,6 +3975,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
       function buildHandSection(hand) {
         const wrap = document.createElement('div')
         wrap.id = 'sec-hand'
+        wrap.style.scrollMarginTop = 'calc(var(--header-h) + 18px)'
         wrap.innerHTML = `
         <div class="card">
           <div class="card-title">Решение руками</div>
@@ -3521,6 +4027,10 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         })
         mainEl.appendChild(head)
 
+        // Placeholder for mobile/tablet inline TOC (populated after collecting sections)
+        const mobileTocMount = document.createElement('div')
+        mainEl.appendChild(mobileTocMount)
+
         // Method Tabs (only if >1 approach)
         if (methods.length > 1) {
           const tabs = document.createElement('div')
@@ -3568,6 +4078,40 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           tocItems.push({ id: 'sec-theory', label: 'Теория и ловушки' })
         }
 
+        // Mobile / Tablet Inline TOC
+        const mobileToc = document.createElement('details')
+        mobileToc.className = 'mobile-toc'
+        mobileToc.innerHTML = `
+          <summary>
+            <span>На странице (${tocItems.length})</span>
+            <span class="mobile-toc-chevron">▼</span>
+          </summary>
+          <div class="mobile-toc-body">
+            <div class="toc-list">
+              ${tocItems.map((it, i) => `<a class="toc-link ${i === 0 ? 'active' : ''}" href="#${it.id}" data-target="${it.id}">${esc(it.label)}</a>`).join('')}
+            </div>
+            <div class="toc-actions">
+              <div class="switch-row js-hide-prob-row">
+                <span>Скрыть условия</span>
+                <span class="switch js-hide-prob-switch ${hideProblems ? 'on' : ''}"></span>
+              </div>
+            </div>
+          </div>
+        `
+        mobileToc.querySelectorAll('.toc-link').forEach(a => {
+          a.addEventListener('click', e => {
+            e.preventDefault()
+            mobileToc.removeAttribute('open')
+            const target = document.getElementById(a.dataset.target)
+            if (target)
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          })
+        })
+        mobileToc
+          .querySelector('.js-hide-prob-row')
+          .addEventListener('click', toggleHideProblems)
+        mobileTocMount.replaceWith(mobileToc)
+
         // Docs Prev/Next Pager
         const pager = document.createElement('div')
         pager.className = 'pager'
@@ -3579,7 +4123,9 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           card.addEventListener('click', () => navigate(p.id))
           pager.appendChild(card)
         } else {
-          pager.appendChild(document.createElement('div'))
+          const spacer = document.createElement('div')
+          spacer.className = 'pager-spacer'
+          pager.appendChild(spacer)
         }
         if (idx < TASKS.length - 1) {
           const n = TASKS[idx + 1]
@@ -3616,9 +4162,9 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           ${items.map((it, i) => `<a class="toc-link ${i === 0 ? 'active' : ''}" href="#${it.id}" data-target="${it.id}">${esc(it.label)}</a>`).join('')}
         </div>
         <div class="toc-actions">
-          <div class="switch-row" id="hideProbRow">
+          <div class="switch-row js-hide-prob-row" id="hideProbRow">
             <span>Скрыть условия</span>
-            <span class="switch ${hideProblems ? 'on' : ''}" id="hideProbSwitch"></span>
+            <span class="switch js-hide-prob-switch ${hideProblems ? 'on' : ''}" id="hideProbSwitch"></span>
           </div>
         </div>
       `
@@ -3632,17 +4178,9 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
           })
         })
 
-        document.getElementById('hideProbRow').addEventListener('click', () => {
-          hideProblems = !hideProblems
-          localStorage.setItem('ege2027_hideProb', hideProblems ? '1' : '0')
-          applyHideProblems()
-          document
-            .getElementById('hideProbSwitch')
-            .classList.toggle('on', hideProblems)
-          showToast(
-            hideProblems ? 'Условия скрыты — только код' : 'Условия показаны'
-          )
-        })
+        document
+          .getElementById('hideProbRow')
+          .addEventListener('click', toggleHideProblems)
 
         // Scroll-spy
         const sections = items
@@ -3653,7 +4191,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
             entries => {
               entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                  tocEl.querySelectorAll('.toc-link').forEach(l => {
+                  document.querySelectorAll('.toc-link').forEach(l => {
                     l.classList.toggle(
                       'active',
                       l.dataset.target === entry.target.id
@@ -3686,10 +4224,38 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         if (TASKS.some(t => t.id === id)) navigate(id, null, false)
       })
 
-      // --- Mobile Menu ---
-      document
-        .getElementById('menuBtn')
-        .addEventListener('click', () => sidebarEl.classList.toggle('open'))
+      // --- Mobile Menu & Touch Swipes ---
+      menuBtn.addEventListener('click', () => {
+        if (sidebarEl.classList.contains('open')) closeSidebar()
+        else openSidebar()
+      })
+      sidebarBackdrop.addEventListener('click', closeSidebar)
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 820 && sidebarEl.classList.contains('open')) {
+          closeSidebar()
+        }
+      })
+
+      let touchStartX = 0
+      let touchStartY = 0
+      sidebarEl.addEventListener(
+        'touchstart',
+        e => {
+          touchStartX = e.touches[0].clientX
+          touchStartY = e.touches[0].clientY
+        },
+        { passive: true }
+      )
+      sidebarEl.addEventListener(
+        'touchend',
+        e => {
+          const dx = e.changedTouches[0].clientX - touchStartX
+          const dy = Math.abs(e.changedTouches[0].clientY - touchStartY)
+          if (dx < -55 && dy < 45) closeSidebar()
+        },
+        { passive: true }
+      )
 
       // --- Cheat Sheet Drawer ---
       const convVal = document.getElementById('convVal')
@@ -3726,8 +4292,15 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         powGrid.appendChild(cell)
       }
 
-      const openCheat = () => cheatDrawer.classList.add('open')
-      const closeCheat = () => cheatDrawer.classList.remove('open')
+      const openCheat = () => {
+        closeSidebar()
+        cheatDrawer.classList.add('open')
+        syncBodyScroll()
+      }
+      const closeCheat = () => {
+        cheatDrawer.classList.remove('open')
+        syncBodyScroll()
+      }
       document.getElementById('cheatBtn').addEventListener('click', openCheat)
       document
         .getElementById('closeCheat')
@@ -3736,15 +4309,41 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         if (e.target === cheatDrawer) closeCheat()
       })
 
+      const drawerPanel = cheatDrawer.querySelector('.drawer')
+      let drawerTouchX = 0
+      let drawerTouchY = 0
+      drawerPanel.addEventListener(
+        'touchstart',
+        e => {
+          drawerTouchX = e.touches[0].clientX
+          drawerTouchY = e.touches[0].clientY
+        },
+        { passive: true }
+      )
+      drawerPanel.addEventListener(
+        'touchend',
+        e => {
+          const dx = e.changedTouches[0].clientX - drawerTouchX
+          const dy = Math.abs(e.changedTouches[0].clientY - drawerTouchY)
+          if (dx > 55 && dy < 45) closeCheat()
+        },
+        { passive: true }
+      )
+
       // --- Command Palette ---
       let cmdIdx = 0
       const openCmd = () => {
+        closeSidebar()
         cmdModal.classList.add('open')
+        syncBodyScroll()
         cmdInput.value = ''
         renderCmd('')
         setTimeout(() => cmdInput.focus(), 10)
       }
-      const closeCmd = () => cmdModal.classList.remove('open')
+      const closeCmd = () => {
+        cmdModal.classList.remove('open')
+        syncBodyScroll()
+      }
 
       function renderCmd(q) {
         const s = q.trim().toLowerCase()
@@ -3824,6 +4423,7 @@ print(best_pos, best_cost) /// Оптимальный пункт и стоимо
         } else if (e.key === 'Escape') {
           closeCmd()
           closeCheat()
+          closeSidebar()
         } else if (cmdModal.classList.contains('open')) {
           const items = [...cmdResults.querySelectorAll('.cmd-item')]
           if (!items.length) return
